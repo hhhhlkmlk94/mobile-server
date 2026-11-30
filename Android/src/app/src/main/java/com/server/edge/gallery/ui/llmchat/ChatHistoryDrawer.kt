@@ -28,10 +28,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.server.edge.gallery.R
 import com.server.edge.gallery.data.ChatSession
 
 /**
@@ -58,7 +60,7 @@ fun ChatHistoryDrawer(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "Chat History",
+                text = stringResource(R.string.chat_history_title),
                 style = MaterialTheme.typography.headlineSmall.copy(
                     fontWeight = FontWeight.ExtraBold,
                 ),
@@ -78,7 +80,7 @@ fun ChatHistoryDrawer(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    "New",
+                    stringResource(R.string.new_chat),
                     fontWeight = FontWeight.Bold,
                 )
             }
@@ -95,12 +97,12 @@ fun ChatHistoryDrawer(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(
-                    "No conversations yet",
+                    stringResource(R.string.no_conversations_yet),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(
-                    "Start a new chat to begin",
+                    stringResource(R.string.start_new_chat_hint),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -199,7 +201,7 @@ private fun ChatSessionCard(
             ) {
                 Icon(
                     Icons.Rounded.Delete,
-                    contentDescription = "Delete chat",
+                    contentDescription = stringResource(R.string.cd_delete_chat),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(18.dp),
                 )

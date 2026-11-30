@@ -80,16 +80,16 @@ fun MobileActionsChallengeDialog(
       )
       val instructions = buildAnnotatedString {
         append("1. ")
-        withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) { append("On your computer") }
-        append(", open ")
-        append(buildTrackableUrlAnnotatedString(url = guideUrl, linkText = "this guide"))
-        append(
-          "\n2. Follow the instructions to fine tune the model and convert it to .litertlm format."
-        )
-        append("\n3. Transfer the file to this phone.")
-        append("\n4. Tap ")
-        withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) { append("Load Model") }
-        append(" below to unlock the demo.")
+        withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) { append("在电脑上") }
+        append("打开")
+        append(buildTrackableUrlAnnotatedString(url = guideUrl, linkText = "此指南"))
+        append("\n2. 按指南说明微调模型并转换为 .litertlm 格式。")
+        append("\n3. 将模型文件传输至本手机。")
+        append("\n4. 点击下方")
+        withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
+          append(stringResource(R.string.mobile_actions_challenge_load_model))
+        }
+        append("以解锁演示。")
       }
       Text(
         text = instructions,

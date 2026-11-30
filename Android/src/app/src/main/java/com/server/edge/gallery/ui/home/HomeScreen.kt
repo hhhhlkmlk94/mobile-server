@@ -529,14 +529,14 @@ fun HomeScreen(
         )
       },
       title = { Text(uiState.loadingModelAllowlistError) },
-      text = { Text("Please check your internet connection and try again later.") },
+      text = { Text(stringResource(R.string.check_internet_retry_later)) },
       onDismissRequest = { modelManagerViewModel.loadModelAllowlist() },
       confirmButton = {
-        TextButton(onClick = { modelManagerViewModel.loadModelAllowlist() }) { Text("Retry") }
+        TextButton(onClick = { modelManagerViewModel.loadModelAllowlist() }) { Text(stringResource(R.string.retry)) }
       },
       dismissButton = {
         TextButton(onClick = { modelManagerViewModel.clearLoadModelAllowlistError() }) {
-          Text("Cancel")
+          Text(stringResource(R.string.cancel))
         }
       },
     )
@@ -662,20 +662,25 @@ private fun IntroText(enableAnimation: Boolean, gm4: Boolean) {
       )
     }
 
+  val discoverPrefix = stringResource(R.string.home_discover_prefix)
+  val litertLabel = stringResource(R.string.litert_community_label)
+  val discoverMid = stringResource(R.string.home_discover_mid)
+  val appIntro = stringResource(R.string.app_intro)
+
   val introText = buildAnnotatedString {
     val gemma4Url = "https://ai.google.dev/gemma"
     if (gm4) {
-      append("Discover the power of on-device AI models from the ")
-      append(buildTrackableUrlAnnotatedString(url = litertUrl, linkText = "LiteRT community"))
-      append(", featuring the all-new ")
+      append(discoverPrefix)
+      append(buildTrackableUrlAnnotatedString(url = litertUrl, linkText = litertLabel))
+      append(discoverMid)
       append(buildTrackableUrlAnnotatedString(url = gemma4Url, linkText = "Gemma 4"))
-      append(".")
+      append("。")
     } else {
-      append("${stringResource(R.string.app_intro)} ")
+      append("$appIntro ")
       append(
         buildTrackableUrlAnnotatedString(
           url = litertUrl,
-          linkText = stringResource(R.string.litert_community_label),
+          linkText = litertLabel,
         )
       )
     }
@@ -720,7 +725,7 @@ private fun TryGm4IntroText(enableAnimation: Boolean) {
       tint = MaterialTheme.colorScheme.primary,
     )
     Text(
-      text = "Try Gemma 4 today",
+      text = stringResource(R.string.home_try_gm4_title),
       style =
         MaterialTheme.typography.headlineSmall.copy(
           fontWeight = FontWeight.Medium,
@@ -732,7 +737,7 @@ private fun TryGm4IntroText(enableAnimation: Boolean) {
   }
 
   Text(
-    "Gemma 4 E2B & E4B are here! Try them in AI Chat, Agent Skills, or the use cases below.",
+    stringResource(R.string.home_try_gm4_desc),
     style = MaterialTheme.typography.bodyMedium,
     modifier =
       Modifier.graphicsLayer {
@@ -862,10 +867,8 @@ private fun TaskList(
     ) {
       val chatToDescription =
         mapOf(
-          BuiltInTaskId.LLM_CHAT to "Chat with the latest Gemma 4 model today",
-          // use "\u00a0" to make sure the word before and after it should always be together when
-          // wrapping lines.
-          BuiltInTaskId.LLM_AGENT_CHAT to "Have Gemma 4 complete agentic tasks for\u00A0you",
+          BuiltInTaskId.LLM_CHAT to stringResource(R.string.task_ai_chat_desc),
+          BuiltInTaskId.LLM_AGENT_CHAT to stringResource(R.string.task_agent_skills_desc),
         )
       for (task in
         listOfNotNull(
@@ -883,7 +886,7 @@ private fun TaskList(
       }
 
       Text(
-        text = "Explore other use cases",
+        text = stringResource(R.string.home_explore_other),
         style =
           MaterialTheme.typography.headlineSmall.copy(
             fontWeight = FontWeight.Medium,
@@ -990,13 +993,9 @@ private fun TaskCard(
       }
     }
   }
-  val modelCountLabel by remember {
-    derivedStateOf {
-      when (modelCount) {
-        1 -> "1 Model"
-        else -> "%d Models".format(modelCount)
-      }
-    }
+  val modelCountLabelText = stringResource(R.string.home_model_count, modelCount)
+  val modelCountLabel by remember(modelCountLabelText) {
+    derivedStateOf { modelCountLabelText }
   }
   var curModelCountLabel by remember { mutableStateOf("") }
   var modelCountLabelVisible by remember { mutableStateOf(true) }
@@ -1108,7 +1107,7 @@ private fun TaskCard(
                   contentAlignment = Alignment.Center,
                 ) {
                   Text(
-                    "New",
+                    stringResource(R.string.home_badge_new),
                     color = MaterialTheme.customColors.newFeatureTextColor,
                     style = MaterialTheme.typography.labelLarge,
                   )
@@ -1135,7 +1134,7 @@ private fun TaskCard(
               if (task.experimental) {
                 Icon(
                   painter = painterResource(R.drawable.ic_experiment),
-                  contentDescription = "Experimental",
+                  contentDescription = stringResource(R.string.model_list_experimental_label),
                   modifier = Modifier.size(20.dp).padding(start = 4.dp),
                   tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

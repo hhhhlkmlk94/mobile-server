@@ -84,10 +84,10 @@ class TinyGardenTask @Inject constructor() : CustomTask {
   override val task =
     Task(
       id = BuiltInTaskId.LLM_TINY_GARDEN,
-      label = "Tiny Garden",
+      label = "迷你花园",
       description =
-        "Use natural language to plant, water, and harvest in this fully offline mini-game.\n\nNote: This is powered by the experimental FunctionGemma model optimized for latency. Due to its compact size (270M), it works well on simple instructions but responses may vary to more complex interactions.",
-      shortDescription = "Use natural language to plant",
+        "在这款完全离线的迷你游戏中，用自然语言进行播种、浇水和收获。\n\n注意：该功能由针对低延迟优化的实验性 FunctionGemma 模型驱动。由于模型体积较小（270M），在简单指令上表现良好，但在复杂交互下的响应可能有所不同。",
+      shortDescription = "用自然语言控制种植",
       docUrl = "https://github.com/google-ai-edge/LiteRT-LM/blob/main/kotlin/README.md",
       sourceCodeUrl =
         "https://github.com/google-ai-edge/gallery/blob/main/Android/src/app/src/main/java/com/google/ai/edge/gallery/customtasks/tinygarden",

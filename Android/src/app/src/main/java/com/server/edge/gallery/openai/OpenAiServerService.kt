@@ -77,11 +77,11 @@ class OpenAiServerService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             startForeground(
                 NOTIFICATION_ID,
-                createNotification("Starting server..."),
+                createNotification(getString(R.string.server_notif_starting)),
                 ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
             )
         } else {
-            startForeground(NOTIFICATION_ID, createNotification("Starting server..."))
+            startForeground(NOTIFICATION_ID, createNotification(getString(R.string.server_notif_starting)))
         }
 
         serviceScope.launch {
@@ -101,7 +101,7 @@ class OpenAiServerService : Service() {
             }
 
             OpenAiServerState.setRunning(true, local = local)
-            updateNotification("Server running at $local")
+            updateNotification(getString(R.string.server_notif_running, local))
 
             if (useTunnel) {
                 OpenAiServerState.setTunnelEnabled(true)
@@ -113,11 +113,11 @@ class OpenAiServerService : Service() {
                     tunnel?.publicUrl?.collect { url ->
                         OpenAiServerState.setPublicUrl(url)
                         if (url != null) {
-                            updateNotification("Server: $local\n${providerLabel(requestedProvider)}: $url")
+                            updateNotification(getString(R.string.server_notif_tunnel_running, local, providerLabel(requestedProvider), url))
                         }
                     }
                 }
-                updateNotification("Starting ${providerLabel(requestedProvider).lowercase()}...")
+                updateNotification(getString(R.string.server_notif_starting_tunnel, providerLabel(requestedProvider)))
                 tunnelProcessJob?.cancel()
                 tunnelProcessJob = serviceScope.launch {
                     tunnel?.start(8080)
@@ -150,7 +150,7 @@ class OpenAiServerService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val serviceChannel = NotificationChannel(
                 CHANNEL_ID,
-                "OpenAI API Server Channel",
+                getString(R.string.server_notif_channel),
                 NotificationManager.IMPORTANCE_LOW
             )
             val manager = getSystemService(NotificationManager::class.java)
@@ -178,13 +178,13 @@ class OpenAiServerService : Service() {
         )
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("AI Edge Gallery API Server")
+            .setContentTitle(getString(R.string.server_notif_title))
             .setContentText(content)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
             .setContentIntent(pendingIntent)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
-            .addAction(android.R.drawable.ic_menu_close_clear_cancel, "Stop", stopPendingIntent)
+            .addAction(android.R.drawable.ic_menu_close_clear_cancel, getString(R.string.stop), stopPendingIntent)
             .build()
     }
 

@@ -61,6 +61,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -69,6 +70,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.server.edge.gallery.BuildConfig
+import com.server.edge.gallery.R
 import com.server.edge.gallery.proto.Theme
 import com.server.edge.gallery.ui.common.tos.AppTosDialog
 import com.server.edge.gallery.ui.modelmanager.ModelManagerViewModel
@@ -80,9 +82,9 @@ import java.util.Locale
 import kotlin.math.min
 
 private val THEME_OPTIONS = listOf(
-    Triple(Theme.THEME_LIGHT, "Light", Icons.Outlined.LightMode),
-    Triple(Theme.THEME_AUTO, "Auto", Icons.Outlined.SettingsBrightness),
-    Triple(Theme.THEME_DARK, "Dark", Icons.Outlined.DarkMode),
+    Triple(Theme.THEME_LIGHT, R.string.theme_light, Icons.Outlined.LightMode),
+    Triple(Theme.THEME_AUTO, R.string.theme_auto, Icons.Outlined.SettingsBrightness),
+    Triple(Theme.THEME_DARK, R.string.theme_dark, Icons.Outlined.DarkMode),
 )
 
 /**
@@ -124,7 +126,7 @@ fun SettingsScreen(
         customHfToken = ""
         tokenSaved = true
         focusManager.clearFocus()
-        Toast.makeText(context, "Token saved — model downloads updated", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, context.getString(R.string.hf_token_saved_toast), Toast.LENGTH_SHORT).show()
     }
 
     Column(
@@ -137,12 +139,12 @@ fun SettingsScreen(
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 20.dp),
         ) {
             Text(
-                "Settings",
+                stringResource(R.string.drawer_settings_label),
                 style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                "Appearance, access token, and about",
+                stringResource(R.string.settings_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -151,10 +153,10 @@ fun SettingsScreen(
         // ── Theme Card ───────────────────────────────────────────────────────
         SettingsCard(
             icon = Icons.Outlined.SettingsBrightness,
-            title = "Theme",
+            title = stringResource(R.string.theme_title),
         ) {
             SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                THEME_OPTIONS.forEachIndexed { index, (theme, label, icon) ->
+                THEME_OPTIONS.forEachIndexed { index, (theme, labelResId, icon) ->
                     SegmentedButton(
                         shape = SegmentedButtonDefaults.itemShape(index = index, count = THEME_OPTIONS.size),
                         selected = selectedTheme == theme,
@@ -173,7 +175,7 @@ fun SettingsScreen(
                         icon = {
                             Icon(icon, contentDescription = null, modifier = Modifier.size(16.dp))
                         },
-                        label = { Text(label) },
+                        label = { Text(stringResource(labelResId)) },
                     )
                 }
             }
@@ -184,7 +186,7 @@ fun SettingsScreen(
         // ── HuggingFace Token Card ───────────────────────────────────────────
         SettingsCard(
             icon = Icons.Outlined.Key,
-            title = "HuggingFace Access Token",
+            title = stringResource(R.string.hf_token_title),
         ) {
             val curHfToken = hfToken
             if (curHfToken != null && curHfToken.accessToken.isNotEmpty()) {
@@ -203,7 +205,7 @@ fun SettingsScreen(
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
                         )
                         Text(
-                            "Expires ${dateFormatter.format(Instant.ofEpochMilli(curHfToken.expiresAtMs))}",
+                            stringResource(R.string.hf_token_expires, dateFormatter.format(Instant.ofEpochMilli(curHfToken.expiresAtMs))),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -223,13 +225,13 @@ fun SettingsScreen(
                         tokenSaved = false
                     },
                 ) {
-                    Text("Clear token", color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.hf_token_clear), color = MaterialTheme.colorScheme.error)
                 }
                 HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
             }
 
             Text(
-                if (curHfToken != null) "Replace token" else "Enter token for gated model downloads",
+                stringResource(if (curHfToken != null) R.string.hf_token_replace else R.string.hf_token_enter_gated),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -292,7 +294,7 @@ fun SettingsScreen(
                                 containerColor = MaterialTheme.colorScheme.primary,
                             ),
                         ) {
-                            Text("Save")
+                            Text(stringResource(R.string.save))
                         }
                     }
                 }
@@ -304,14 +306,14 @@ fun SettingsScreen(
         // ── Terms of Service Card ────────────────────────────────────────────
         SettingsCard(
             icon = Icons.Outlined.Policy,
-            title = "Legal",
+            title = stringResource(R.string.legal_title),
         ) {
             TextButton(
                 onClick = { showTos = true },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(10.dp),
             ) {
-                Text("View App Terms of Service", modifier = Modifier.weight(1f))
+                Text(stringResource(R.string.settings_dialog_view_app_terms_of_service), modifier = Modifier.weight(1f))
             }
             HorizontalDivider()
             TextButton(
@@ -326,7 +328,7 @@ fun SettingsScreen(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(10.dp),
             ) {
-                Text("Gemma Terms of Service", modifier = Modifier.weight(1f))
+                Text(stringResource(R.string.gemma_tos), modifier = Modifier.weight(1f))
             }
         }
 
@@ -345,12 +347,12 @@ fun SettingsScreen(
             )
             Spacer(Modifier.height(6.dp))
             Text(
-                "Edge Gallery",
+                stringResource(R.string.app_name),
                 style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
             )
             Text(
-                "Version ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
+                stringResource(R.string.version_format, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
             )

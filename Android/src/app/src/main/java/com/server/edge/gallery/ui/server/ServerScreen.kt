@@ -84,11 +84,13 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.server.edge.gallery.R
 import com.server.edge.gallery.openai.OpenAiServerService
 import com.server.edge.gallery.openai.OpenAiServerState
 import kotlinx.coroutines.Dispatchers
@@ -144,12 +146,12 @@ fun ServerScreen(modifier: Modifier = Modifier) {
     ) {
         // Header
         Text(
-            text = "API Server",
+            text = stringResource(R.string.server_title),
             style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.SemiBold),
             color = MaterialTheme.colorScheme.onSurface,
         )
         Text(
-            text = "Expose your on-device models as an OpenAI-compatible API server.",
+            text = stringResource(R.string.server_subtitle),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -189,7 +191,7 @@ fun ServerScreen(modifier: Modifier = Modifier) {
                 Spacer(modifier = Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = if (isRunning) "Server Running" else "Server Stopped",
+                        text = stringResource(if (isRunning) R.string.server_running else R.string.server_stopped),
                         style = MaterialTheme.typography.titleMedium,
                         color = if (isRunning)
                             MaterialTheme.colorScheme.onPrimaryContainer
@@ -197,7 +199,7 @@ fun ServerScreen(modifier: Modifier = Modifier) {
                             MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
-                        text = if (isRunning) "Accepting API requests" else "Tap the toggle to start",
+                        text = stringResource(if (isRunning) R.string.server_accepting_requests else R.string.server_tap_to_start),
                         style = MaterialTheme.typography.bodySmall,
                         color = if (isRunning)
                             MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
@@ -257,11 +259,11 @@ fun ServerScreen(modifier: Modifier = Modifier) {
                         Spacer(modifier = Modifier.width(12.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Internet Tunnel",
+                                text = stringResource(R.string.internet_tunnel),
                                 style = MaterialTheme.typography.bodyLarge,
                             )
                             Text(
-                                text = "Expose server with a public URL",
+                                text = stringResource(R.string.expose_server_public_url),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -283,7 +285,7 @@ fun ServerScreen(modifier: Modifier = Modifier) {
                     ) {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(
-                                text = "Tunnel Provider",
+                                text = stringResource(R.string.tunnel_provider),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.onSurface,
                             )
@@ -310,10 +312,7 @@ fun ServerScreen(modifier: Modifier = Modifier) {
                             }
                             val isCf = selectedProvider == OpenAiServerState.TUNNEL_PROVIDER_CLOUDFLARE
                             Text(
-                                text = if (isCf)
-                                    "Cloudflare works out of the box. For a stable URL, configure a named tunnel."
-                                else
-                                    "ngrok requires an authtoken and optionally a reserved domain.",
+                                text = stringResource(if (isCf) R.string.tunnel_cf_hint else R.string.tunnel_ngrok_hint),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -324,25 +323,25 @@ fun ServerScreen(modifier: Modifier = Modifier) {
                                         ServerScreenTextField(
                                             value = cfToken,
                                             onValueChange = { cfToken = it },
-                                            placeholder = "Cloudflare tunnel token (optional)",
+                                            placeholder = stringResource(R.string.cf_token_placeholder),
                                             isFocused = focusedField == "cfToken",
                                             onFocusChanged = { if (it) focusedField = "cfToken" else if (focusedField == "cfToken") focusedField = null }
                                         )
                                         ServerScreenTextField(
                                             value = cfUrl,
                                             onValueChange = { cfUrl = it },
-                                            placeholder = "Cloudflare public URL (e.g. https://api.yourdomain.com)",
+                                            placeholder = stringResource(R.string.cf_url_placeholder),
                                             isFocused = focusedField == "cfUrl",
                                             onFocusChanged = { if (it) focusedField = "cfUrl" else if (focusedField == "cfUrl") focusedField = null }
                                         )
                                         Button(
                                             onClick = {
                                                 OpenAiServerState.persistCloudflareTunnelConfig(context, cfToken, cfUrl)
-                                                Toast.makeText(context, "Cloudflare config saved", Toast.LENGTH_SHORT).show()
+                                                Toast.makeText(context, context.getString(R.string.cf_config_saved), Toast.LENGTH_SHORT).show()
                                             },
                                             modifier = Modifier.align(Alignment.End)
                                         ) {
-                                            Text("Save Cloudflare")
+                                            Text(stringResource(R.string.save_cf))
                                         }
                                     }
                                 } else {
@@ -350,25 +349,25 @@ fun ServerScreen(modifier: Modifier = Modifier) {
                                         ServerScreenTextField(
                                             value = ngrokToken,
                                             onValueChange = { ngrokToken = it },
-                                            placeholder = "ngrok authtoken",
+                                            placeholder = stringResource(R.string.ngrok_token_placeholder),
                                             isFocused = focusedField == "ngrokToken",
                                             onFocusChanged = { if (it) focusedField = "ngrokToken" else if (focusedField == "ngrokToken") focusedField = null }
                                         )
                                         ServerScreenTextField(
                                             value = ngrokDomain,
                                             onValueChange = { ngrokDomain = it },
-                                            placeholder = "ngrok reserved domain (optional)",
+                                            placeholder = stringResource(R.string.ngrok_domain_placeholder),
                                             isFocused = focusedField == "ngrokDomain",
                                             onFocusChanged = { if (it) focusedField = "ngrokDomain" else if (focusedField == "ngrokDomain") focusedField = null }
                                         )
                                         Button(
                                             onClick = {
                                                 OpenAiServerState.persistNgrokConfig(context, ngrokToken, ngrokDomain)
-                                                Toast.makeText(context, "ngrok config saved", Toast.LENGTH_SHORT).show()
+                                                Toast.makeText(context, context.getString(R.string.ngrok_config_saved), Toast.LENGTH_SHORT).show()
                                             },
                                             modifier = Modifier.align(Alignment.End)
                                         ) {
-                                            Text("Save ngrok")
+                                            Text(stringResource(R.string.save_ngrok))
                                         }
                                     }
                                 }
@@ -388,7 +387,7 @@ fun ServerScreen(modifier: Modifier = Modifier) {
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(
-                    text = "Endpoints",
+                    text = stringResource(R.string.endpoints_title),
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.padding(top = 4.dp),
@@ -399,9 +398,9 @@ fun ServerScreen(modifier: Modifier = Modifier) {
                 if (safeLocalUrl != null) {
                     EndpointCard(
                         icon = Icons.Outlined.Wifi,
-                        label = "Local Network",
+                        label = stringResource(R.string.local_network),
                         url = safeLocalUrl,
-                        description = "Accessible from devices on same Wi-Fi",
+                        description = stringResource(R.string.local_network_desc),
                         context = context,
                     )
                 }
@@ -412,9 +411,9 @@ fun ServerScreen(modifier: Modifier = Modifier) {
                 if (safePublicUrl != null) {
                     EndpointCard(
                         icon = Icons.Outlined.Cloud,
-                        label = "Internet ($providerLabel Tunnel)",
+                        label = stringResource(R.string.internet_tunnel_label, providerLabel),
                         url = safePublicUrl,
-                        description = "Accessible from anywhere on the internet",
+                        description = stringResource(R.string.internet_tunnel_desc),
                         context = context,
                     )
                 } else if (isRunning && isTunnelEnabled) {
@@ -439,7 +438,7 @@ fun ServerScreen(modifier: Modifier = Modifier) {
                             )
                             Spacer(modifier = Modifier.width(12.dp))
                             Text(
-                                text = "Establishing $providerLabel tunnel…",
+                                text = stringResource(R.string.establishing_tunnel, providerLabel),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -450,7 +449,7 @@ fun ServerScreen(modifier: Modifier = Modifier) {
                 // Health test buttons
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Health Tests",
+                    text = stringResource(R.string.health_tests),
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                     color = MaterialTheme.colorScheme.onSurface,
                 )
@@ -467,7 +466,7 @@ fun ServerScreen(modifier: Modifier = Modifier) {
                                 localTestInProgress = true
                                 localTestResult = null
                                 coroutineScope.launch {
-                                    val result = testHealthEndpoint(url.trimEnd('/') + "/health")
+                                    val result = testHealthEndpoint(context, url.trimEnd('/') + "/health")
                                     localTestSuccess = result.first
                                     localTestResult = result.second
                                     localTestInProgress = false
@@ -484,7 +483,7 @@ fun ServerScreen(modifier: Modifier = Modifier) {
                             Icon(Icons.Outlined.Lan, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(8.dp))
                         }
-                        Text(if (localTestInProgress) "Testing…" else "Test Local")
+                        Text(stringResource(if (localTestInProgress) R.string.testing_ellipsis else R.string.test_local))
                     }
 
                     // Test external health
@@ -495,7 +494,7 @@ fun ServerScreen(modifier: Modifier = Modifier) {
                                 externalTestInProgress = true
                                 externalTestResult = null
                                 coroutineScope.launch {
-                                    val result = testHealthEndpoint(url.trimEnd('/') + "/health")
+                                    val result = testHealthEndpoint(context, url.trimEnd('/') + "/health")
                                     externalTestSuccess = result.first
                                     externalTestResult = result.second
                                     externalTestInProgress = false
@@ -512,16 +511,16 @@ fun ServerScreen(modifier: Modifier = Modifier) {
                             Icon(Icons.Outlined.Public, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(8.dp))
                         }
-                        Text(if (externalTestInProgress) "Testing…" else "Test External")
+                        Text(stringResource(if (externalTestInProgress) R.string.testing_ellipsis else R.string.test_external))
                     }
                 }
 
                 // Health test results
                 localTestResult?.let { msg ->
-                    HealthTestResultCard(success = localTestSuccess, label = "Local", message = msg)
+                    HealthTestResultCard(success = localTestSuccess, label = stringResource(R.string.label_local), message = msg)
                 }
                 externalTestResult?.let { msg ->
-                    HealthTestResultCard(success = externalTestSuccess, label = "External", message = msg)
+                    HealthTestResultCard(success = externalTestSuccess, label = stringResource(R.string.label_external), message = msg)
                 }
             }
         }
@@ -535,7 +534,7 @@ fun ServerScreen(modifier: Modifier = Modifier) {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Usage Examples",
+                    text = stringResource(R.string.usage_examples),
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                     color = MaterialTheme.colorScheme.onSurface,
                 )
@@ -544,7 +543,7 @@ fun ServerScreen(modifier: Modifier = Modifier) {
 
                 // List models
                 CodeExampleCard(
-                    title = "List Available Models",
+                    title = stringResource(R.string.example_list_models),
                     language = "curl",
                     code = "curl $baseUrl/v1/models",
                     context = context,
@@ -552,7 +551,7 @@ fun ServerScreen(modifier: Modifier = Modifier) {
 
                 // Chat completion
                 CodeExampleCard(
-                    title = "Chat Completion",
+                    title = stringResource(R.string.example_chat_completion),
                     language = "curl",
                     code = """curl $baseUrl/v1/chat/completions \
   -H "Content-Type: application/json" \
@@ -567,7 +566,7 @@ fun ServerScreen(modifier: Modifier = Modifier) {
 
                 // Streaming
                 CodeExampleCard(
-                    title = "Streaming Response",
+                    title = stringResource(R.string.example_streaming),
                     language = "curl",
                     code = """curl $baseUrl/v1/chat/completions \
   -H "Content-Type: application/json" \
@@ -583,7 +582,7 @@ fun ServerScreen(modifier: Modifier = Modifier) {
 
                 // Python
                 CodeExampleCard(
-                    title = "Python (OpenAI SDK)",
+                    title = stringResource(R.string.example_python_sdk),
                     language = "python",
                     code = """from openai import OpenAI
 
@@ -604,7 +603,7 @@ print(response.choices[0].message.content)""",
 
                 // Health check
                 CodeExampleCard(
-                    title = "Health Check",
+                    title = stringResource(R.string.example_health_check),
                     language = "curl",
                     code = "curl $baseUrl/health",
                     context = context,
@@ -639,17 +638,12 @@ print(response.choices[0].message.content)""",
                     )
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
-                            text = "About API Server",
+                            text = stringResource(R.string.about_api_server),
                             style = MaterialTheme.typography.titleSmall,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
-                            text = "The API server exposes your downloaded on-device models via an OpenAI-compatible REST API. " +
-                                "You can use it with any tool that supports the OpenAI API format — curl, Python SDK, LangChain, etc.\n\n" +
-                                "• Local endpoint uses your phone's Wi-Fi/LAN IP for access from other devices\n" +
-                                "• localhost only works on the same device that is running Edge Gallery\n" +
-                                "• Internet tunnel (via Cloudflare) makes it accessible from anywhere\n" +
-                                "• Models must be downloaded first from the Chat tab",
+                            text = stringResource(R.string.about_api_server_desc),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             lineHeight = 18.sp,
@@ -716,7 +710,7 @@ private fun EndpointCard(
                 Spacer(modifier = Modifier.width(8.dp))
                 Icon(
                     Icons.Outlined.ContentCopy,
-                    contentDescription = "Copy URL",
+                    contentDescription = stringResource(R.string.cd_copy_url),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(18.dp),
                 )
@@ -766,7 +760,7 @@ private fun CodeExampleCard(
                 ) {
                     Icon(
                         Icons.Outlined.ContentCopy,
-                        contentDescription = "Copy code",
+                        contentDescription = stringResource(R.string.cd_copy_code),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(16.dp),
                     )
@@ -798,7 +792,7 @@ private fun copyToClipboard(context: Context, text: String) {
     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
     val clip = ClipData.newPlainText("Copied", text)
     clipboard.setPrimaryClip(clip)
-    Toast.makeText(context, "Copied to clipboard", Toast.LENGTH_SHORT).show()
+    Toast.makeText(context, context.getString(R.string.copied_to_clipboard), Toast.LENGTH_SHORT).show()
 }
 
 @Composable
@@ -841,7 +835,7 @@ private fun HealthTestResultCard(success: Boolean, label: String, message: Strin
     }
 }
 
-private suspend fun testHealthEndpoint(url: String): Pair<Boolean, String> {
+private suspend fun testHealthEndpoint(context: Context, url: String): Pair<Boolean, String> {
     return withContext(Dispatchers.IO) {
         try {
             val connection = URL(url).openConnection() as HttpURLConnection
@@ -851,12 +845,13 @@ private suspend fun testHealthEndpoint(url: String): Pair<Boolean, String> {
             val code = connection.responseCode
             connection.disconnect()
             if (code in 200..299) {
-                Pair(true, "Health endpoint is live. Status $code.")
+                Pair(true, context.getString(R.string.health_ok, code))
             } else {
-                Pair(false, "Health test returned status $code.")
+                Pair(false, context.getString(R.string.health_bad_status, code))
             }
         } catch (e: Exception) {
-            Pair(false, "Health test failed: ${e.message ?: "Unknown error"}")
+            val err = e.message ?: context.getString(R.string.unknown_error)
+            Pair(false, context.getString(R.string.health_failed, err))
         }
     }
 }

@@ -70,16 +70,19 @@ fun GemmaTermsOfUseDialog(
         )
 
         Column(modifier = Modifier.verticalScroll(rememberScrollState()).weight(1f, fill = false)) {
+          val prefix = stringResource(R.string.gemma_tos_prefix)
+          val gemmaTosTitle = stringResource(R.string.gemma_tos)
+          val suffix = stringResource(R.string.gemma_tos_suffix)
           Text(
             buildAnnotatedString {
-              append("Gemma models on the Server Edge Gallery app are governed by the ")
+              append(prefix)
               append(
                 buildTrackableUrlAnnotatedString(
                   url = "https://ai.google.dev/gemma/terms",
-                  linkText = "Gemma Terms of Service",
+                  linkText = gemmaTosTitle,
                 )
               )
-              append(". Please review these terms and ensure you agree before continuing.")
+              append(suffix)
             },
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,

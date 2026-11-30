@@ -178,7 +178,7 @@ fun ChatHomeScreen(
       val session =
         ChatSession(
           id = sessionId,
-          title = generateChatTitle(dataMessages),
+          title = generateChatTitle(dataMessages, context.getString(R.string.new_chat_default_title)),
           updatedAt = java.time.Instant.now().toString(),
           messages = dataMessages,
           modelName = model.name,
@@ -191,7 +191,7 @@ fun ChatHomeScreen(
 
   val navigationIcon: @Composable (() -> Unit) = {
     IconButton(onClick = { scope.launch { drawerState.open() } }) {
-      Icon(Icons.Rounded.Menu, contentDescription = "Menu")
+      Icon(Icons.Rounded.Menu, contentDescription = stringResource(R.string.cd_menu))
     }
   }
 

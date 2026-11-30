@@ -126,13 +126,13 @@ fun SettingsDialog(
         // Dialog title and subtitle.
         Column {
           Text(
-            "Settings",
+            stringResource(R.string.drawer_settings_label),
             style = MaterialTheme.typography.titleLarge,
             modifier = Modifier.padding(bottom = 8.dp),
           )
           // Subtitle.
           Text(
-            "App version: ${BuildConfig.VERSION_NAME}",
+            stringResource(R.string.app_version_format, BuildConfig.VERSION_NAME),
             style = labelSmallNarrow,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.offset(y = (-6).dp),
@@ -147,7 +147,7 @@ fun SettingsDialog(
           // Theme switcher.
           Column(modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}) {
             Text(
-              "Theme",
+              stringResource(R.string.theme_title),
               style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Medium),
             )
             MultiChoiceSegmentedButtonRow {
@@ -193,7 +193,7 @@ fun SettingsDialog(
             verticalArrangement = Arrangement.spacedBy(4.dp),
           ) {
             Text(
-              "HuggingFace access token",
+              stringResource(R.string.hf_token_title),
               style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Medium),
             )
             // Show the start of the token.
@@ -205,18 +205,21 @@ fun SettingsDialog(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
               )
               Text(
-                "Expires at: ${dateFormatter.format(Instant.ofEpochMilli(curHfToken.expiresAtMs))}",
+                stringResource(
+                  R.string.hf_token_expires_at,
+                  dateFormatter.format(Instant.ofEpochMilli(curHfToken.expiresAtMs)),
+                ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
               )
             } else {
               Text(
-                "Not available",
+                stringResource(R.string.hf_token_not_available),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
               )
               Text(
-                "The token will be automatically retrieved when a gated model is downloaded",
+                stringResource(R.string.hf_token_auto_hint),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
               )
@@ -229,7 +232,7 @@ fun SettingsDialog(
                 },
                 enabled = curHfToken != null,
               ) {
-                Text("Clear")
+                Text(stringResource(R.string.clear))
               }
               val handleSaveToken = {
                 modelManagerViewModel.saveAccessToken(
@@ -270,7 +273,7 @@ fun SettingsDialog(
                     Box(modifier = Modifier.padding(start = 16.dp).weight(1f)) {
                       if (customHfToken.isEmpty()) {
                         Text(
-                          "Enter token manually",
+                          stringResource(R.string.hf_token_enter_manual),
                           color = MaterialTheme.colorScheme.onSurfaceVariant,
                           style = MaterialTheme.typography.bodySmall,
                         )
@@ -294,7 +297,7 @@ fun SettingsDialog(
           // Third party licenses.
           Column(modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}) {
             Text(
-              "Third-party libraries",
+              stringResource(R.string.third_party_libraries),
               style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Medium),
             )
             OutlinedButton(
@@ -305,7 +308,7 @@ fun SettingsDialog(
                 context.startActivity(intent)
               }
             ) {
-              Text("View licenses")
+              Text(stringResource(R.string.view_licenses))
             }
           }
 
@@ -336,11 +339,11 @@ fun SettingsDialog(
             verticalArrangement = Arrangement.spacedBy(8.dp),
           ) {
             Text(
-              "Tunnel Configuration",
+              stringResource(R.string.tunnel_config_title),
               style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Medium),
             )
             Text(
-              "Configure tokens for Cloudflare and ngrok tunnels. These are used when the server is started with a tunnel enabled.",
+              stringResource(R.string.tunnel_config_desc),
               style = MaterialTheme.typography.bodySmall,
               color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -388,7 +391,7 @@ fun SettingsDialog(
                 Box(modifier = Modifier.padding(horizontal = 12.dp)) {
                   if (cfToken.isEmpty()) {
                     Text(
-                      "Cloudflare tunnel token",
+                      stringResource(R.string.cf_token_no_optional),
                       color = MaterialTheme.colorScheme.onSurfaceVariant,
                       style = MaterialTheme.typography.bodySmall,
                     )
@@ -420,7 +423,7 @@ fun SettingsDialog(
                 Box(modifier = Modifier.padding(horizontal = 12.dp)) {
                   if (cfUrl.isEmpty()) {
                     Text(
-                      "Cloudflare public URL (e.g. https://api.yourdomain.com)",
+                      stringResource(R.string.cf_url_placeholder),
                       color = MaterialTheme.colorScheme.onSurfaceVariant,
                       style = MaterialTheme.typography.bodySmall,
                     )
@@ -452,7 +455,7 @@ fun SettingsDialog(
                 Box(modifier = Modifier.padding(horizontal = 12.dp)) {
                   if (ngrokToken.isEmpty()) {
                     Text(
-                      "ngrok authtoken",
+                      stringResource(R.string.ngrok_token_placeholder),
                       color = MaterialTheme.colorScheme.onSurfaceVariant,
                       style = MaterialTheme.typography.bodySmall,
                     )
@@ -484,7 +487,7 @@ fun SettingsDialog(
                 Box(modifier = Modifier.padding(horizontal = 12.dp)) {
                   if (ngrokDomain.isEmpty()) {
                     Text(
-                      "ngrok reserved domain (optional)",
+                      stringResource(R.string.ngrok_domain_placeholder),
                       color = MaterialTheme.colorScheme.onSurfaceVariant,
                       style = MaterialTheme.typography.bodySmall,
                     )
@@ -502,10 +505,10 @@ fun SettingsDialog(
                 com.server.edge.gallery.openai.OpenAiServerState.persistNgrokConfig(
                   context, ngrokToken, ngrokDomain
                 )
-                android.widget.Toast.makeText(context, "Tunnel configuration saved", android.widget.Toast.LENGTH_SHORT).show()
+                android.widget.Toast.makeText(context, context.getString(R.string.tunnel_config_saved), android.widget.Toast.LENGTH_SHORT).show()
               }
             ) {
-              Text("Save tunnel config")
+              Text(stringResource(R.string.save_tunnel_config))
             }
           }
         }
@@ -516,7 +519,7 @@ fun SettingsDialog(
           horizontalArrangement = Arrangement.End,
         ) {
           // Close button
-          Button(onClick = { onDismissed() }) { Text("Close") }
+          Button(onClick = { onDismissed() }) { Text(stringResource(R.string.close)) }
         }
       }
     }
@@ -527,11 +530,12 @@ fun SettingsDialog(
   }
 }
 
+@Composable
 private fun themeLabel(theme: Theme): String {
   return when (theme) {
-    Theme.THEME_AUTO -> "Auto"
-    Theme.THEME_LIGHT -> "Light"
-    Theme.THEME_DARK -> "Dark"
-    else -> "Unknown"
+    Theme.THEME_AUTO -> stringResource(R.string.theme_auto)
+    Theme.THEME_LIGHT -> stringResource(R.string.theme_light)
+    Theme.THEME_DARK -> stringResource(R.string.theme_dark)
+    else -> stringResource(R.string.theme_unknown)
   }
 }

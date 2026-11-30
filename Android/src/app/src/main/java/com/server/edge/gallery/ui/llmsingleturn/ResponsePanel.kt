@@ -140,7 +140,7 @@ fun ResponsePanel(
           verticalAlignment = Alignment.CenterVertically,
         ) {
           Text(
-            "Response will appear here",
+            stringResource(R.string.response_will_appear_here),
             modifier = Modifier.alpha(0.5f),
             style = MaterialTheme.typography.labelMedium,
           )

@@ -83,20 +83,20 @@ fun Long.humanReadableSize(si: Boolean = true, extraDecimalForGbAndAbove: Boolea
 fun Float.humanReadableDuration(): String {
   val milliseconds = this
   if (milliseconds < 1000) {
-    return "$milliseconds ms"
+    return "${milliseconds.toInt()} 毫秒"
   }
   val seconds = milliseconds / 1000f
   if (seconds < 60) {
-    return "%.1f s".format(seconds)
+    return "%.1f 秒".format(seconds)
   }
 
   val minutes = seconds / 60f
   if (minutes < 60) {
-    return "%.1f min".format(minutes)
+    return "%.1f 分钟".format(minutes)
   }
 
   val hours = minutes / 60f
-  return "%.1f h".format(hours)
+  return "%.1f 小时".format(hours)
 }
 
 fun Long.formatToHourMinSecond(): String {
@@ -113,16 +113,16 @@ fun Long.formatToHourMinSecond(): String {
   val parts = mutableListOf<String>()
 
   if (hours > 0) {
-    parts.add("$hours h")
+    parts.add("${hours}小时")
   }
   if (minutes > 0) {
-    parts.add("$minutes min")
+    parts.add("${minutes}分")
   }
   if (remainingSeconds > 0 || (hours == 0L && minutes == 0L)) {
-    parts.add("$remainingSeconds sec")
+    parts.add("${remainingSeconds}秒")
   }
 
-  return parts.joinToString(" ")
+  return parts.joinToString("")
 }
 
 fun getDistinctiveColor(index: Int): Color {

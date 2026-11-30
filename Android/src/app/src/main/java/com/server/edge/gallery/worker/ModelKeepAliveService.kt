@@ -10,6 +10,7 @@ import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
+import com.server.edge.gallery.R
 import com.server.edge.gallery.openai.OpenAiServerState
 
 private const val ACTION_UNLOAD_MODEL = "com.server.edge.gallery.worker.UNLOAD_MODEL"
@@ -47,7 +48,7 @@ class ModelKeepAliveService : Service() {
             return START_STICKY
         }
 
-        val modelName = intent?.getStringExtra(EXTRA_MODEL_NAME) ?: "A model"
+        val modelName = intent?.getStringExtra(EXTRA_MODEL_NAME) ?: getString(R.string.default_model_label)
         createNotificationChannel()
 
         val launchIntent = packageManager.getLaunchIntentForPackage(packageName)
@@ -70,12 +71,12 @@ class ModelKeepAliveService : Service() {
         )
 
         val notification = NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("Model loaded")
-            .setContentText("$modelName is running in the background")
+            .setContentTitle(getString(R.string.keep_alive_notif_title))
+            .setContentText(getString(R.string.keep_alive_notif_text, modelName))
             .setSmallIcon(android.R.drawable.ic_dialog_info)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
-            .addAction(android.R.drawable.ic_menu_close_clear_cancel, "Unload", unloadPendingIntent)
+            .addAction(android.R.drawable.ic_menu_close_clear_cancel, getString(R.string.keep_alive_unload), unloadPendingIntent)
             .apply {
                 if (pendingIntent != null) {
                     setContentIntent(pendingIntent)
@@ -113,7 +114,7 @@ class ModelKeepAliveService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "Model Status",
+                getString(R.string.keep_alive_channel_name),
                 NotificationManager.IMPORTANCE_LOW
             )
             val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager

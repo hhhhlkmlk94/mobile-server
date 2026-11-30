@@ -62,7 +62,7 @@ fun SingleSelectButton(
           .padding(vertical = 4.dp, horizontal = 6.dp)
           .padding(start = 8.dp),
     ) {
-      Text("${config.label}: $selectedOption", style = MaterialTheme.typography.labelLarge)
+      Text("${config.label}：$selectedOption", style = MaterialTheme.typography.labelLarge)
       Icon(Icons.Rounded.ArrowDropDown, contentDescription = null)
     }
 

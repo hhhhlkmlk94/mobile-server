@@ -29,6 +29,7 @@ import androidx.work.CoroutineWorker
 import androidx.work.Data
 import androidx.work.ForegroundInfo
 import androidx.work.WorkerParameters
+import com.server.edge.gallery.R
 import com.server.edge.gallery.data.KEY_MODEL_COMMIT_HASH
 import com.server.edge.gallery.data.KEY_MODEL_DOWNLOAD_ACCESS_TOKEN
 import com.server.edge.gallery.data.KEY_MODEL_DOWNLOAD_ERROR_MESSAGE
@@ -82,11 +83,11 @@ class DownloadWorker(context: Context, params: WorkerParameters) :
       val channel =
         NotificationChannel(
             FOREGROUND_NOTIFICATION_CHANNEL_ID,
-            "Model Downloading",
+            applicationContext.getString(R.string.download_channel_name),
             // Make it silent.
             NotificationManager.IMPORTANCE_LOW,
           )
-          .apply { description = "Notifications for model downloading" }
+          .apply { description = applicationContext.getString(R.string.download_channel_desc) }
       notificationManager.createNotificationChannel(channel)
       channelCreated = true
     }
@@ -94,7 +95,7 @@ class DownloadWorker(context: Context, params: WorkerParameters) :
 
   override suspend fun doWork(): Result {
     val fileUrl = inputData.getString(KEY_MODEL_URL)
-    val modelName = inputData.getString(KEY_MODEL_NAME) ?: "Model"
+    val modelName = inputData.getString(KEY_MODEL_NAME) ?: applicationContext.getString(R.string.default_model_label)
     val version = inputData.getString(KEY_MODEL_COMMIT_HASH) ?: "-"
     val fileName = inputData.getString(KEY_MODEL_DOWNLOAD_FILE_NAME)
     val modelDir = inputData.getString(KEY_MODEL_DOWNLOAD_MODEL_DIR) ?: ""
@@ -366,12 +367,12 @@ class DownloadWorker(context: Context, params: WorkerParameters) :
 
   private fun createNotification(progress: Int, modelName: String? = null): Notification {
     // Create a notification for the foreground service
-    var title = "Downloading model"
+    var title = applicationContext.getString(R.string.downloading_model)
     if (modelName != null) {
-      title = "Downloading \"$modelName\""
+      title = applicationContext.getString(R.string.downloading_named_model, modelName)
     }
     val safeProgress = progress.coerceIn(0, 100)
-    val content = "Downloading in progress: $safeProgress%"
+    val content = applicationContext.getString(R.string.downloading_progress_percent, safeProgress)
 
     val intent =
       applicationContext.packageManager.getLaunchIntentForPackage(applicationContext.packageName)

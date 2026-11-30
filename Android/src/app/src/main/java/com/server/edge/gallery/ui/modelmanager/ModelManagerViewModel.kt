@@ -1125,7 +1125,7 @@ constructor(
           _uiState.update {
             uiState.value.copy(
               loadingModelAllowlist = false,
-              loadingModelAllowlistError = "Failed to load model list"
+              loadingModelAllowlistError = context.getString(R.string.failed_to_load_model_list)
             )
           }
           return@launch
@@ -1226,7 +1226,8 @@ constructor(
         _uiState.update {
           uiState.value.copy(
             loadingModelAllowlist = false,
-            loadingModelAllowlistError = "Failed to load models: ${e.message}"
+            loadingModelAllowlistError =
+              context.getString(R.string.failed_to_load_models_detail, e.message ?: "")
           )
         }
       }

@@ -44,8 +44,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.annotation.StringRes
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.server.edge.gallery.openai.OpenAiServerState
@@ -56,29 +58,29 @@ import com.server.edge.gallery.ui.server.ServerScreen
 import com.server.edge.gallery.ui.home.SettingsScreen
 
 private data class BottomNavItem(
-    val label: String,
+    @StringRes val labelResId: Int,
     val icon: ImageVector,
     val selectedIcon: ImageVector,
 )
 
 private val bottomNavItems = listOf(
     BottomNavItem(
-        label = "Chats",
+        labelResId = R.string.nav_chats,
         icon = Icons.Rounded.ChatBubbleOutline,
         selectedIcon = Icons.Rounded.ChatBubble,
     ),
     BottomNavItem(
-        label = "Models",
+        labelResId = R.string.nav_models,
         icon = Icons.Outlined.Widgets,
         selectedIcon = Icons.Rounded.Widgets,
     ),
     BottomNavItem(
-        label = "Server",
+        labelResId = R.string.nav_server,
         icon = Icons.Outlined.Dns,
         selectedIcon = Icons.Rounded.Dns,
     ),
     BottomNavItem(
-        label = "Settings",
+        labelResId = R.string.nav_settings,
         icon = Icons.Outlined.Settings,
         selectedIcon = Icons.Rounded.Settings,
     ),
@@ -106,16 +108,17 @@ fun GalleryApp(
               contentColor = MaterialTheme.colorScheme.onSurface,
           ) {
               bottomNavItems.forEachIndexed { index, item ->
+                  val label = stringResource(item.labelResId)
                   NavigationBarItem(
                       selected = selectedTab == index,
                       onClick = { selectedTab = index },
                       icon = {
                           Icon(
                               imageVector = if (selectedTab == index) item.selectedIcon else item.icon,
-                              contentDescription = item.label,
+                              contentDescription = label,
                           )
                       },
-                      label = { Text(item.label) },
+                      label = { Text(label) },
                       colors = NavigationBarItemDefaults.colors(
                           selectedIconColor = MaterialTheme.colorScheme.primary,
                           selectedTextColor = MaterialTheme.colorScheme.primary,

@@ -325,7 +325,7 @@ fun ChatPanel(
               // Sender row.
               var agentName = stringResource(task.agentNameRes)
               if (message.accelerator.isNotEmpty()) {
-                agentName = "$agentName on ${message.accelerator}"
+                agentName = stringResource(R.string.agent_on_accelerator, agentName, message.accelerator)
               }
               if (!message.hideSenderLabel) {
                 MessageSender(

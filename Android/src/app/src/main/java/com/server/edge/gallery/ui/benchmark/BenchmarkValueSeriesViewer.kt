@@ -87,7 +87,10 @@ fun BenchmarkValueSeriesViewer(title: String, valueSeries: ValueSeries, onDismis
             if (tappedValue == null) {
               stringResource(R.string.tap_to_see_value)
             } else {
-              "Value: ${String.format(Locale.getDefault(), "%.2f", tappedValue)}"
+              stringResource(
+                R.string.benchmark_value_format,
+                String.format(Locale.getDefault(), "%.2f", tappedValue),
+              )
             },
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,

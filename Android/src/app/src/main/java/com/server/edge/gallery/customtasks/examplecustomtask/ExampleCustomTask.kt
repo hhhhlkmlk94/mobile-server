@@ -61,14 +61,11 @@ class ExampleCustomTask @Inject constructor() : CustomTask {
   override val task: Task =
     Task(
       id = "example_custom_task",
-      label = "Model Viewer",
-      category = CategoryInfo(id = "example", label = "Example"),
+      label = "模型查看器",
+      category = CategoryInfo(id = "example", label = "示例"),
       icon = Icons.Outlined.TextFields,
       description =
-        "This example task demonstrates a custom task that reads and displays the content of a " +
-          "model file (with text content for demonstration purpose). The \"models\" listed " +
-          "below are configured in different ways in terms of how the model file is provided " +
-          "(pushed to device manually, vs downloaded from internet).",
+        "此示例演示了一个读取并展示模型文件（此处为文本内容）的自定义任务，下面列出了本地推送与网络下载两种模型获取方式。",
       docUrl =
         "https://github.com/google-ai-edge/gallery/Android/src/app/src/main/java/com/google/ai/edge/gallery/customtasks/common/CustomTask.kt",
       sourceCodeUrl =
@@ -76,17 +73,17 @@ class ExampleCustomTask @Inject constructor() : CustomTask {
       models =
         mutableListOf(
           Model(
-            name = "Local model",
+            name = "本地模型",
             info =
-              "Expects to read the model file `model.txt` manually pushed to `{ext_files_dir}/example_task/`.",
+              "读取手动推送至 `{ext_files_dir}/example_task/` 的 `model.txt` 文件。",
             localFileRelativeDirPathOverride = "example_task/",
             bestForTaskIds = listOf("example_custom_task"),
             configs = EXAMPLE_CUSTOM_TASK_CONFIGS,
           ),
           Model(
-            name = "Remote model",
+            name = "远程模型",
             info =
-              "Downloads the model file (a README.md file for demonstration purpose) from internet.",
+              "从网络下载示例文件（用于演示的 README.md）。",
             url =
               "https://raw.githubusercontent.com/google-ai-edge/gallery/refs/heads/main/README.md",
             sizeInBytes = 3798L,
@@ -135,7 +132,7 @@ class ExampleCustomTask @Inject constructor() : CustomTask {
         onDone("")
       } catch (e: Exception) {
         // Handle errors.
-        onDone(e.message ?: "Failed to read model file")
+        onDone(e.message ?: "读取模型文件失败")
       }
     }
   }

@@ -36,12 +36,14 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.server.edge.gallery.R
 import com.server.edge.gallery.data.convertValueToTargetType
 import com.server.edge.gallery.data.getConfigValueString
 import com.server.edge.gallery.ui.theme.bodySmallNarrow
@@ -49,6 +51,7 @@ import com.server.edge.gallery.ui.theme.titleSmaller
 
 private data class ConfigRowData(
   val label: String,
+  val labelResId: Int?,
   val oldValueDisplay: String,
   val newValueDisplay: String,
   val isChanged: Boolean,
@@ -89,7 +92,7 @@ fun MessageBodyConfigUpdate(message: ChatMessageConfigValuesChange) {
         val oldValueDisplay = getConfigValueString(oldValue, config)
         val newValueDisplay = getConfigValueString(newValue, config)
 
-        ConfigRowData(key, oldValueDisplay, newValueDisplay, isChanged)
+        ConfigRowData(key, config.key.labelResId, oldValueDisplay, newValueDisplay, isChanged)
       }
     }
 
@@ -102,7 +105,7 @@ fun MessageBodyConfigUpdate(message: ChatMessageConfigValuesChange) {
       Column(modifier = Modifier.padding(8.dp)) {
         // Title.
         Text(
-          "Configs updated",
+          stringResource(R.string.configs_updated),
           color = MaterialTheme.colorScheme.onTertiaryContainer,
           style = titleSmaller,
         )
@@ -111,8 +114,9 @@ fun MessageBodyConfigUpdate(message: ChatMessageConfigValuesChange) {
           // Keys
           Column(modifier = Modifier.widthIn(max = screenWidthDp / 2)) {
             for (rowData in configRows) {
+              val displayLabel = rowData.labelResId?.let { stringResource(it) } ?: rowData.label
               Text(
-                "${rowData.label}:",
+                "$displayLabel:",
                 style = bodySmallNarrow,
                 modifier = Modifier.alpha(0.6f),
                 maxLines = 1,

@@ -141,7 +141,12 @@ fun GlobalModelManager(
 
   var searchQuery by remember { mutableStateOf("") }
   var selectedFilter by remember { mutableStateOf("All") }
-  val filterOptions = listOf("All", "Downloaded", "Media", "Custom")
+  val filterOptions = listOf(
+    "All" to stringResource(R.string.filter_all),
+    "Downloaded" to stringResource(R.string.filter_downloaded),
+    "Media" to stringResource(R.string.filter_media),
+    "Custom" to stringResource(R.string.filter_custom),
+  )
 
   val promoId = "gm4_banner"
   var showPromo by remember { mutableStateOf(false) }
@@ -299,12 +304,12 @@ fun GlobalModelManager(
         ) {
           Column {
             Text(
-              text = "Models",
+              text = stringResource(R.string.nav_models),
               style = MaterialTheme.typography.headlineLarge,
               color = MaterialTheme.colorScheme.onSurface,
             )
             Text(
-              text = "Download, import, and load native\nmodels into memory.",
+              text = stringResource(R.string.models_screen_subtitle),
               style = MaterialTheme.typography.bodySmall,
               color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -324,7 +329,7 @@ fun GlobalModelManager(
               modifier = Modifier.size(18.dp),
             )
             Spacer(modifier = Modifier.width(4.dp))
-            Text("Import", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.import_label), style = MaterialTheme.typography.labelLarge)
           }
         }
       }
@@ -346,12 +351,12 @@ fun GlobalModelManager(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
           ) {
-            filterOptions.forEach { option ->
-              val isSelected = selectedFilter == option
+            filterOptions.forEach { (optionKey, optionLabel) ->
+              val isSelected = selectedFilter == optionKey
               androidx.compose.material3.FilterChip(
                 selected = isSelected,
-                onClick = { selectedFilter = option },
-                label = { Text(option, style = MaterialTheme.typography.labelLarge) },
+                onClick = { selectedFilter = optionKey },
+                label = { Text(optionLabel, style = MaterialTheme.typography.labelLarge) },
                 leadingIcon = if (isSelected) {
                   { Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp)) }
                 } else null,
@@ -487,7 +492,7 @@ fun GlobalModelManager(
   if (showImportModelSheet) {
     ModalBottomSheet(onDismissRequest = { showImportModelSheet = false }, sheetState = sheetState) {
       Text(
-        "Import model",
+        stringResource(R.string.import_model_title),
         style = MaterialTheme.typography.titleLarge,
         modifier = Modifier.padding(vertical = 4.dp, horizontal = 16.dp),
       )
@@ -522,10 +527,11 @@ fun GlobalModelManager(
           modifier = Modifier.fillMaxWidth().padding(16.dp),
         ) {
           Icon(Icons.AutoMirrored.Outlined.NoteAdd, contentDescription = null)
-          Text("From local model file", modifier = Modifier.clearAndSetSemantics {})
+          Text(stringResource(R.string.import_from_local_file), modifier = Modifier.clearAndSetSemantics {})
         }
       }
       // From remote URL option
+      val cbImportFromRemoteUrl = stringResource(R.string.cd_import_from_remote_url)
       Box(
         modifier =
           Modifier.clickable {
@@ -537,7 +543,7 @@ fun GlobalModelManager(
             }
             .semantics {
               role = Role.Button
-              contentDescription = "Import model from remote URL"
+              contentDescription = cbImportFromRemoteUrl
             }
       ) {
         Row(
@@ -549,7 +555,7 @@ fun GlobalModelManager(
             Icons.Outlined.Link,
             contentDescription = null,
           )
-          Text("From remote URL", modifier = Modifier.clearAndSetSemantics {})
+          Text(stringResource(R.string.import_from_remote_url), modifier = Modifier.clearAndSetSemantics {})
         }
       }
     }
@@ -572,6 +578,7 @@ fun GlobalModelManager(
 
   // Remote URL import dialog
   if (showRemoteImportDialog) {
+    val msgRegisteredFromUrl = stringResource(R.string.model_registered_from_url)
     ModelRemoteImportDialog(
       onDismiss = { showRemoteImportDialog = false },
       onDone = { info, url ->
@@ -579,13 +586,14 @@ fun GlobalModelManager(
         // The actual download will happen through the normal download flow
         viewModel.addImportedLlmModel(info = info)
         showRemoteImportDialog = false
-        scope.launch { snackbarHostState.showSnackbar("Model registered from URL") }
+        scope.launch { snackbarHostState.showSnackbar(msgRegisteredFromUrl) }
       },
     )
   }
 
   // Importing in progress dialog.
   if (showImportingDialog) {
+    val msgImportedSuccess = stringResource(R.string.model_imported_successfully)
     selectedLocalModelFileUri.value?.let { uri ->
       selectedImportedModelInfo.value?.let { info ->
         ModelImportingDialog(
@@ -597,7 +605,7 @@ fun GlobalModelManager(
             showImportingDialog = false
 
             // Show a snack bar for successful import.
-            scope.launch { snackbarHostState.showSnackbar("Model imported successfully") }
+            scope.launch { snackbarHostState.showSnackbar(msgImportedSuccess) }
           },
         )
       }
@@ -615,8 +623,8 @@ fun GlobalModelManager(
         )
       },
       onDismissRequest = { showUnsupportedFileTypeDialog = false },
-      title = { Text("Unsupported file type") },
-      text = { Text("Only \".task\" or \".litertlm\" file type is supported.") },
+      title = { Text(stringResource(R.string.unsupported_file_type_title)) },
+      text = { Text(stringResource(R.string.unsupported_file_type_msg)) },
       confirmButton = {
         Button(onClick = { showUnsupportedFileTypeDialog = false }) {
           Text(stringResource(R.string.ok))
@@ -636,8 +644,8 @@ fun GlobalModelManager(
         )
       },
       onDismissRequest = { showUnsupportedWebModelDialog = false },
-      title = { Text("Unsupported model type") },
-      text = { Text("Looks like the model is a web-only model and is not supported by the app.") },
+      title = { Text(stringResource(R.string.unsupported_model_type_title)) },
+      text = { Text(stringResource(R.string.unsupported_model_type_msg)) },
       confirmButton = {
         Button(onClick = { showUnsupportedWebModelDialog = false }) {
           Text(stringResource(R.string.ok))
@@ -687,9 +695,9 @@ fun OpenAiServerPanel() {
       verticalAlignment = Alignment.CenterVertically,
     ) {
       Column {
-        Text("OpenAI API Server", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.openai_panel_title), style = MaterialTheme.typography.titleMedium)
         Text(
-          if (isRunning) "Status: Running" else "Status: Stopped",
+          stringResource(if (isRunning) R.string.openai_status_running else R.string.openai_status_stopped),
           style = MaterialTheme.typography.bodySmall,
           color =
             if (isRunning) Color(0xFF4CAF50) else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -713,13 +721,13 @@ fun OpenAiServerPanel() {
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
       ) {
-        Text("Local URL: $localUrl", style = MaterialTheme.typography.bodySmall)
+        Text(stringResource(R.string.openai_local_url, localUrl ?: ""), style = MaterialTheme.typography.bodySmall)
         Button(
           onClick = { localUrl?.let { clipboardManager.setText(AnnotatedString(it)) } },
           contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
           modifier = Modifier.height(32.dp),
         ) {
-          Text("Copy", style = MaterialTheme.typography.labelSmall)
+          Text(stringResource(R.string.copy), style = MaterialTheme.typography.labelSmall)
         }
       }
 
@@ -729,9 +737,9 @@ fun OpenAiServerPanel() {
         verticalAlignment = Alignment.CenterVertically,
       ) {
         Column {
-          Text("Internet Access (Tunnel)", style = MaterialTheme.typography.bodyMedium)
+          Text(stringResource(R.string.openai_internet_access), style = MaterialTheme.typography.bodyMedium)
           if (publicUrl != null) {
-            Text("Public URL: $publicUrl", style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.openai_public_url, publicUrl ?: ""), style = MaterialTheme.typography.bodySmall)
           }
         }
         Switch(
@@ -749,7 +757,7 @@ fun OpenAiServerPanel() {
           onClick = { publicUrl?.let { clipboardManager.setText(AnnotatedString(it)) } },
           modifier = Modifier.fillMaxWidth(),
         ) {
-          Text("Copy Public URL")
+          Text(stringResource(R.string.openai_copy_public_url))
         }
       }
     }

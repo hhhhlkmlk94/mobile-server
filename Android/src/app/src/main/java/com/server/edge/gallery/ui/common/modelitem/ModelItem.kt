@@ -138,14 +138,14 @@ fun ModelItem(
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
           if (isLoaded) {
             CapabilityChip(
-              label = "Loaded",
+              label = stringResource(R.string.badge_loaded),
               containerColor = MaterialTheme.colorScheme.secondaryContainer,
               contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
             )
           }
           if (supportsImage) {
             CapabilityChip(
-              label = "Image",
+              label = stringResource(R.string.badge_image),
               icon = Icons.Outlined.Image,
               containerColor = MaterialTheme.colorScheme.primaryContainer,
               contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -153,7 +153,7 @@ fun ModelItem(
           }
           if (supportsVoice) {
             CapabilityChip(
-              label = "Voice",
+              label = stringResource(R.string.badge_voice),
               icon = Icons.Outlined.GraphicEq,
               containerColor = MaterialTheme.colorScheme.tertiaryContainer,
               contentColor = MaterialTheme.colorScheme.onTertiaryContainer,

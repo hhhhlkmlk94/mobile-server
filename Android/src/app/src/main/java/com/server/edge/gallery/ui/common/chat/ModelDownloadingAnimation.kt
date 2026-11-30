@@ -30,9 +30,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.server.edge.gallery.R
 import com.server.edge.gallery.data.Model
 import com.server.edge.gallery.data.ModelDownloadStatusType
 import com.server.edge.gallery.data.Task
@@ -92,17 +94,20 @@ fun ModelDownloadingAnimation(
           if (totalSize == 0L) {
             totalSize = model.totalBytes
           }
-          sizeLabel =
-            "${curDownloadStatus.receivedBytes.humanReadableSize(extraDecimalForGbAndAbove = true)} of ${totalSize.humanReadableSize()}"
+          sizeLabel = stringResource(
+            R.string.download_progress_of,
+            curDownloadStatus.receivedBytes.humanReadableSize(extraDecimalForGbAndAbove = true),
+            totalSize.humanReadableSize(),
+          )
           if (curDownloadStatus.bytesPerSecond > 0) {
             sizeLabel = "$sizeLabel · ${curDownloadStatus.bytesPerSecond.humanReadableSize()} / s"
             if (curDownloadStatus.remainingMs >= 0) {
               sizeLabel =
-                "$sizeLabel · ${curDownloadStatus.remainingMs.formatToHourMinSecond()} left"
+                "$sizeLabel · " + stringResource(R.string.download_time_left, curDownloadStatus.remainingMs.formatToHourMinSecond())
             }
           }
           if (isPartiallyDownloaded) {
-            sizeLabel = "$sizeLabel (resuming...)"
+            sizeLabel = "$sizeLabel ${stringResource(R.string.download_resuming)}"
           }
           curDownloadProgress =
             curDownloadStatus.receivedBytes.toFloat() / curDownloadStatus.totalBytes.toFloat()
@@ -112,7 +117,7 @@ fun ModelDownloadingAnimation(
         }
         // Status for unzipping.
         else if (curDownloadStatus.status == ModelDownloadStatusType.UNZIPPING) {
-          sizeLabel = "Unzipping..."
+          sizeLabel = stringResource(R.string.status_unzipping)
         }
         Text(
           sizeLabel,

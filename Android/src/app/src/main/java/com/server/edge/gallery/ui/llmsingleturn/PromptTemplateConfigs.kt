@@ -28,20 +28,20 @@ enum class PromptTemplateInputEditorType {
 }
 
 enum class RewriteToneType(val label: String) {
-  FORMAL(label = "Formal"),
-  CASUAL(label = "Casual"),
-  FRIENDLY(label = "Friendly"),
-  POLITE(label = "Polite"),
-  ENTHUSIASTIC(label = "Enthusiastic"),
-  CONCISE(label = "Concise"),
+  FORMAL(label = "正式"),
+  CASUAL(label = "随性"),
+  FRIENDLY(label = "友好"),
+  POLITE(label = "礼貌"),
+  ENTHUSIASTIC(label = "热情"),
+  CONCISE(label = "简洁"),
 }
 
 enum class SummarizationType(val label: String) {
-  KEY_BULLET_POINT(label = "Key bullet points (3-5)"),
-  SHORT_PARAGRAPH(label = "Short paragraph (1-2 sentences)"),
-  CONCISE_SUMMARY(label = "Concise summary (~50 words)"),
-  HEADLINE_TITLE(label = "Headline / title"),
-  ONE_SENTENCE_SUMMARY(label = "One-sentence summary"),
+  KEY_BULLET_POINT(label = "要点列表（3-5 条）"),
+  SHORT_PARAGRAPH(label = "简短段落（1-2 句）"),
+  CONCISE_SUMMARY(label = "精简摘要（约 50 字）"),
+  HEADLINE_TITLE(label = "标题/概要"),
+  ONE_SENTENCE_SUMMARY(label = "一句话总结"),
 }
 
 enum class LanguageType(val label: String) {
@@ -55,9 +55,9 @@ enum class LanguageType(val label: String) {
 }
 
 enum class InputEditorLabel(val label: String) {
-  TONE(label = "Tone"),
-  STYLE(label = "Style"),
-  LANGUAGE(label = "Language"),
+  TONE(label = "语气"),
+  STYLE(label = "风格"),
+  LANGUAGE(label = "语言"),
 }
 
 open class PromptTemplateInputEditor(
@@ -96,23 +96,23 @@ enum class PromptTemplateType(
   val examplePrompts: List<String> = listOf(),
 ) {
   FREE_FORM(
-    label = "Free form",
+    label = "自由提问",
     config = PromptTemplateConfig(),
     genFullPrompt = { userInput, _ -> AnnotatedString(userInput) },
     examplePrompts =
       listOf(
-        "Suggest 3 topics for a podcast about \"Friendships in your 20s\".",
-        "Outline the key sections needed in a basic logo design brief.",
-        "List 3 pros and 3 cons to consider before buying a smart watch.",
-        "Write a short, optimistic quote about the future of technology.",
-        "Generate 3 potential names for a mobile app that helps users identify plants.",
-        "Explain the difference between AI and machine learning in 2 sentences.",
-        "Create a simple haiku about a cat sleeping in the sun.",
-        "List 3 ways to make instant noodles taste better using common kitchen ingredients.",
+        "为一个关于“20 多岁时的友情”的播客推荐 3 个主题。",
+        "列出一份基础 Logo 设计需求文档应包含的核心章节。",
+        "购买智能手表前需要考虑的 3 个优点和 3 个缺点。",
+        "写一句关于科技未来的简短乐观格言。",
+        "为一款帮助用户识别植物的手机应用取 3 个候选名字。",
+        "用两句话解释人工智能与机器学习的区别。",
+        "创作一首关于小猫在阳光下打盹的简短俳句。",
+        "列出 3 种用常见厨房食材让泡面更好吃的做法。",
       ),
   ),
   REWRITE_TONE(
-    label = "Rewrite tone",
+    label = "语气改写",
     config =
       PromptTemplateConfig(
         inputEditors =
@@ -128,22 +128,22 @@ enum class PromptTemplateType(
       val tone = inputEditorValues[InputEditorLabel.TONE.label] as String
       buildAnnotatedString {
         withStyle(GEMINI_GRADIENT_STYLE) {
-          append("Rewrite the following text using a ${tone.lowercase()} tone: ")
+          append("请用${tone}的语气改写以下文本：")
         }
         append(userInput)
       }
     },
     examplePrompts =
       listOf(
-        "Hey team, just wanted to remind everyone about the meeting tomorrow @ 10. Be there!",
-        "Our new software update includes several bug fixes and performance improvements.",
-        "Due to the fact that the weather was bad, we decided to postpone the event.",
-        "Please find attached the requested documentation for your perusal.",
-        "Welcome to the team. Review the onboarding materials.",
+        "各位同事，提醒一下明天上午 10 点开会，记得准时参加！",
+        "我们的新版软件修复了若干缺陷并提升了运行性能。",
+        "由于天气不好，我们决定把活动延期举办。",
+        "随附您请求的文档，请查收并审阅。",
+        "欢迎加入团队，请查阅入职引导资料。",
       ),
   ),
   SUMMARIZE_TEXT(
-    label = "Summarize text",
+    label = "文本总结",
     config =
       PromptTemplateConfig(
         inputEditors =
@@ -159,19 +159,19 @@ enum class PromptTemplateType(
       val style = inputEditorValues[InputEditorLabel.STYLE.label] as String
       buildAnnotatedString {
         withStyle(GEMINI_GRADIENT_STYLE) {
-          append("Please summarize the following in ${style.lowercase()}: ")
+          append("请按「${style}」的方式总结以下内容：")
         }
         append(userInput)
       }
     },
     examplePrompts =
       listOf(
-        "The new Pixel phone features an advanced camera system with improved low-light performance and AI-powered editing tools. The display is brighter and more energy-efficient. It runs on the latest Tensor chip, offering faster processing and enhanced security features. Battery life has also been extended, providing all-day power for most users.",
-        "Beginning this Friday, January 24, giant pandas Bao Li and Qing Bao are officially on view to the public at the Smithsonian’s National Zoo and Conservation Biology Institute (NZCBI). The 3-year-old bears arrived in Washington this past October, undergoing a quarantine period before making their debut. Under NZCBI’s new agreement with the CWCA, Qing Bao and Bao Li will remain in the United States for ten years, until April 2034, in exchange for an annual fee of \$1 million. The pair are still too young to breed, as pandas only reach sexual maturity between ages 4 and 7. “Kind of picture them as like awkward teenagers right now,” Lally told WUSA9. “We still have about two years before we would probably even see signs that they’re ready to start mating.”",
+        "新款 Pixel 手机配备了先进的相机系统，大幅提升了暗光拍摄表现与 AI 图像编辑能力。屏幕更加明亮且能效更高，搭载最新 Tensor 芯片，带来更快的处理速度与更强的安全防护，同时电池续航也得到延长，可满足大多数用户全天使用。",
+        "自本周五（1 月 24 日）起，大熊猫“宝力”和“青宝”正式在史密森尼国家动物园与保护生物学研究所（NZCBI）向公众亮相。这对 3 岁的大熊猫于去年十月抵达华盛顿，在完成隔离检疫后迎来首秀。根据 NZCBI 与中国野生动物保护协会的新协议，“青宝”和“宝力”将在美国旅居十年至 2034 年 4 月。它们目前尚未成年，大熊猫通常在 4 至 7 岁之间进入性成熟期。",
       ),
   ),
   CODE_SNIPPET(
-    label = "Code snippet",
+    label = "代码片段",
     config =
       PromptTemplateConfig(
         inputEditors =
@@ -186,16 +186,16 @@ enum class PromptTemplateType(
     genFullPrompt = { userInput, inputEditorValues ->
       val language = inputEditorValues[InputEditorLabel.LANGUAGE.label] as String
       buildAnnotatedString {
-        withStyle(GEMINI_GRADIENT_STYLE) { append("Write a $language code snippet to ") }
+        withStyle(GEMINI_GRADIENT_STYLE) { append("编写一段 $language 代码实现以下需求：") }
         append(userInput)
       }
     },
     examplePrompts =
       listOf(
-        "Create an alert box that says \"Hello, World!\"",
-        "Declare an immutable variable named 'appName' with the value \"AI Gallery\"",
-        "Print the numbers from 1 to 5 using a for loop.",
-        "Write a function that returns the square of an integer input.",
+        "创建一个弹出“Hello, World!”的提示框。",
+        "声明一个名为 appName 的不可变变量，赋值为 \"AI Gallery\"。",
+        "使用 for 循环打印数字 1 到 5。",
+        "编写一个返回输入整数平方的函数。",
       ),
   ),
 }

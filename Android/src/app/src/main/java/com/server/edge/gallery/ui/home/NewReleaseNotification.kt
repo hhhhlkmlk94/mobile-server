@@ -39,7 +39,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.server.edge.gallery.R
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
@@ -113,7 +115,7 @@ fun NewReleaseNotification() {
           .padding(4.dp),
     ) {
       Text(
-        "New release $newReleaseVersion available",
+        stringResource(R.string.new_release_available, newReleaseVersion),
         style = MaterialTheme.typography.bodyMedium,
         modifier = Modifier.padding(start = 12.dp),
       )
@@ -123,7 +125,7 @@ fun NewReleaseNotification() {
       ) {
         ClickableLink(
           url = newReleaseUrl,
-          linkText = "View",
+          linkText = stringResource(R.string.view),
           icon = Icons.AutoMirrored.Rounded.OpenInNew,
         )
       }

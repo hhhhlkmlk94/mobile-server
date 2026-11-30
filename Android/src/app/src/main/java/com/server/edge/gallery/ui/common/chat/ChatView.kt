@@ -251,7 +251,7 @@ fun ChatView(
                     model = chatModel,
                     message =
                       ChatMessageInfo(
-                        content = "Live camera session ended. Average FPS: $averageFps"
+                        content = context.getString(R.string.live_camera_ended, averageFps.toString())
                       ),
                   )
                 },

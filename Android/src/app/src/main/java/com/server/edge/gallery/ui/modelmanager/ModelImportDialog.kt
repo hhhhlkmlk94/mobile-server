@@ -193,7 +193,7 @@ fun ModelImportDialog(
       ) {
         // Title.
         Text(
-          "Import Model",
+          stringResource(R.string.import_model_title),
           style = MaterialTheme.typography.titleLarge,
           modifier = Modifier.padding(bottom = 8.dp),
         )
@@ -212,7 +212,7 @@ fun ModelImportDialog(
           horizontalArrangement = Arrangement.End,
         ) {
           // Cancel button.
-          TextButton(onClick = { onDismiss() }) { Text("Cancel") }
+          TextButton(onClick = { onDismiss() }) { Text(stringResource(R.string.cancel)) }
 
           // Import button
           Button(
@@ -300,7 +300,7 @@ fun ModelImportDialog(
               onDone(importedModel)
             }
           ) {
-            Text("Import")
+            Text(stringResource(R.string.import_label))
           }
         }
       }
@@ -345,7 +345,7 @@ fun ModelImportingDialog(
       ) {
         // Title.
         Text(
-          "Import Model",
+          stringResource(R.string.import_model_title),
           style = MaterialTheme.typography.titleLarge,
           modifier = Modifier.padding(bottom = 8.dp),
         )
@@ -387,7 +387,7 @@ fun ModelImportingDialog(
             )
           }
           Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-            Button(onClick = { onDismiss() }) { Text("Close") }
+            Button(onClick = { onDismiss() }) { Text(stringResource(R.string.close)) }
           }
         }
       }
@@ -444,7 +444,7 @@ private fun importModel(
       }
     } catch (e: Exception) {
       e.printStackTrace()
-      onError(e.message ?: "Failed to import")
+      onError(e.message ?: context.getString(R.string.failed_to_import))
       return@launch
     } finally {
       inputStream?.close()
@@ -526,7 +526,7 @@ fun ModelRemoteImportDialog(
       ) {
         // Title.
         Text(
-          "Import from URL",
+          stringResource(R.string.import_from_remote_url),
           style = MaterialTheme.typography.titleLarge,
           modifier = Modifier.padding(bottom = 4.dp),
         )
@@ -537,7 +537,7 @@ fun ModelRemoteImportDialog(
         ) {
           // Model URL
           Text(
-            "Model URL",
+            stringResource(R.string.model_url_label),
             style = MaterialTheme.typography.labelMedium,
           )
           androidx.compose.material3.OutlinedTextField(
@@ -553,14 +553,14 @@ fun ModelRemoteImportDialog(
                 }
               }
             },
-            label = { Text("HuggingFace URL or direct download link") },
+            label = { Text(stringResource(R.string.model_url_hint)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
           )
 
           // Display name
           Text(
-            "Display Name",
+            stringResource(R.string.display_name_label),
             style = MaterialTheme.typography.labelMedium,
           )
           androidx.compose.material3.OutlinedTextField(
@@ -569,20 +569,20 @@ fun ModelRemoteImportDialog(
               modelName = it
               values[ConfigKeys.NAME.label] = it
             },
-            label = { Text("Model name") },
+            label = { Text(stringResource(R.string.model_name_hint)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
           )
 
           // File size (optional)
           Text(
-            "File size (bytes, optional)",
+            stringResource(R.string.file_size_optional_label),
             style = MaterialTheme.typography.labelMedium,
           )
           androidx.compose.material3.OutlinedTextField(
             value = fileSizeText,
             onValueChange = { fileSizeText = it.filter { c -> c.isDigit() } },
-            label = { Text("e.g. 2147483648 for ~2 GB") },
+            label = { Text(stringResource(R.string.file_size_hint)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
           )
@@ -601,7 +601,7 @@ fun ModelRemoteImportDialog(
           modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
           horizontalArrangement = Arrangement.End,
         ) {
-          TextButton(onClick = { onDismiss() }) { Text("Cancel") }
+          TextButton(onClick = { onDismiss() }) { Text(stringResource(R.string.cancel)) }
           Button(
             onClick = {
               val fileSize = fileSizeText.toLongOrNull() ?: 0L
@@ -679,7 +679,7 @@ fun ModelRemoteImportDialog(
             },
             enabled = modelUrl.isNotEmpty() && modelName.isNotEmpty(),
           ) {
-            Text("Register")
+            Text(stringResource(R.string.register_label))
           }
         }
       }

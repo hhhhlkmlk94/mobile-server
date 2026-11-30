@@ -73,12 +73,12 @@ fun List<UiChatMessage>.toDataMessages(): List<DataChatMessage> {
   return result
 }
 
-fun generateChatTitle(messages: List<DataChatMessage>): String {
+fun generateChatTitle(messages: List<DataChatMessage>, defaultTitle: String = "新对话"): String {
   val firstUserText = messages.firstOrNull { it.role == "user" }?.text?.trim()
   return if (!firstUserText.isNullOrEmpty()) {
     firstUserText.take(30).replace("\n", " ")
   } else {
-    "New Chat"
+    defaultTitle
   }
 }
 

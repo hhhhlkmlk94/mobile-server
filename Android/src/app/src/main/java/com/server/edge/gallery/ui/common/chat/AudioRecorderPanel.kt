@@ -156,7 +156,7 @@ fun AudioRecorderPanel(
       // Info message when there is no recorded clip and the recording has not started yet.
       if (!isRecording) {
         Text(
-          "Tap the record button to start",
+          stringResource(R.string.tap_record_to_start),
           style = MaterialTheme.typography.labelMedium,
           color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -172,7 +172,7 @@ fun AudioRecorderPanel(
               Modifier.size(8.dp)
                 .background(MaterialTheme.customColors.recordButtonBgColor, CircleShape)
           )
-          Text("$elapsedSeconds s")
+          Text("$elapsedSeconds 秒")
         }
       }
 

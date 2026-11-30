@@ -143,7 +143,12 @@ fun ModelList(
 
   // Filter state for model categories
   var activeFilter by remember { mutableStateOf("All") }
-  val filterOptions = listOf("All", "Downloaded", "Media", "Custom")
+  val filterOptions = listOf(
+    "All" to stringResource(R.string.filter_all),
+    "Downloaded" to stringResource(R.string.filter_downloaded),
+    "Media" to stringResource(R.string.filter_media),
+    "Custom" to stringResource(R.string.filter_custom),
+  )
 
   // Get download statuses from ViewModel for "Downloaded" filter
   val uiState by modelManagerViewModel.uiState.collectAsState()
@@ -317,14 +322,14 @@ fun ModelList(
                 if (task.docUrl.isNotEmpty()) {
                   ClickableLink(
                     url = task.docUrl,
-                    linkText = "API Documentation",
+                    linkText = stringResource(R.string.api_documentation),
                     icon = Icons.Outlined.Description,
                   )
                 }
                 if (task.sourceCodeUrl.isNotEmpty()) {
                   ClickableLink(
                     url = task.sourceCodeUrl,
-                    linkText = "Example code",
+                    linkText = stringResource(R.string.example_code),
                     icon = Icons.Outlined.Code,
                   )
                 }
@@ -363,11 +368,11 @@ fun ModelList(
             },
           horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-          filterOptions.forEach { filter ->
+          filterOptions.forEach { (filterKey, filterLabel) ->
             FilterChip(
-              selected = activeFilter == filter,
-              onClick = { activeFilter = filter },
-              label = { Text(filter) },
+              selected = activeFilter == filterKey,
+              onClick = { activeFilter = filterKey },
+              label = { Text(filterLabel) },
             )
           }
         }

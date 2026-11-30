@@ -68,50 +68,50 @@ val TRYOUT_CHIPS: List<SkillTryOutChip> =
   listOf(
     SkillTryOutChip(
       icon = Icons.Outlined.Map,
-      label = "Interactive Map",
+      label = "交互式地图",
       prompt = "Show me Googleplex on interactive map.",
       skillName = "interactive-map",
     ),
     SkillTryOutChip(
       icon = Icons.Outlined.Kitchen,
-      label = "Kitchen Adventure",
+      label = "厨房大冒险",
       prompt = "Start kitchen adventure",
       skillName = "kitchen-adventure",
     ),
     SkillTryOutChip(
       icon = Icons.Outlined.Tag,
-      label = "Calculate Hash",
+      label = "计算哈希",
       prompt = "What is the sha1 hash of \"gemma\"?",
       skillName = "calculate-hash",
     ),
     SkillTryOutChip(
       icon = Icons.Outlined.ScreenRotation,
-      label = "Text Spinner",
+      label = "头顶旋转文字",
       prompt = "Spin \"Gemma\" on my head",
       skillName = "text-spinner",
     ),
     SkillTryOutChip(
       icon = Icons.Outlined.Email,
-      label = "Send Email",
+      label = "发送邮件",
       prompt = "Send email 'Good morning' to abc@example.com. Content: 'Any plans for tonight?'",
       skillName = "send-email",
     ),
     SkillTryOutChip(
       icon = Icons.Outlined.SentimentVerySatisfied,
-      label = "Track my mood",
+      label = "记录心情",
       prompt =
         "Log yesterday's mood as 2 because it was raining quite heavily, and log today's mood as 9 because I had a great time playing pickleball again. Then show me my mood dashboard.",
       skillName = "mood-tracker",
     ),
     SkillTryOutChip(
       icon = Icons.Outlined.LocalLibrary,
-      label = "Query Wikipedia",
+      label = "查询维基百科",
       prompt = "Check Wikipedia about Oscars 2026. Tell me who won the best picture.",
       skillName = "query-wikipedia",
     ),
     SkillTryOutChip(
       icon = Icons.Outlined.QrCode,
-      label = "Generate QR code",
+      label = "生成二维码",
       prompt = "Generate QR code for https://deepmind.google/models/gemma/",
       skillName = "qr-code",
     ),
@@ -244,7 +244,7 @@ constructor(
         Log.d(TAG, "Fetching skill allowlist from: $url")
         val result =
           getJsonResponse<SkillAllowlist>(url)
-            ?: throw Exception("Failed to fetch or parse JSON from $url")
+            ?: throw Exception("从 $url 获取或解析 JSON 失败")
 
         val allowlist = result.jsonObj
         Log.d(TAG, "Successfully loaded ${allowlist.featuredSkills.size} featured skills.")
@@ -260,7 +260,7 @@ constructor(
         _uiState.update { currentState ->
           currentState.copy(
             loadingSkillAllowlist = false,
-            skillAllowlistError = "Failed to load skill list: ${e.message}",
+            skillAllowlistError = "加载技能列表失败：${e.message}",
           )
         }
       }
@@ -297,14 +297,14 @@ constructor(
             InputStreamReader(connection.getInputStream()).use { reader -> reader.readText() }
           } catch (e: Exception) {
             Log.e(TAG, "Error fetching SKILL.md from $skillMdUrl", e)
-            val error = "Failed to fetch SKILL.md: ${e.message}"
+            val error = "获取 SKILL.md 失败：${e.message}"
             setValidationError(error)
             onValidationError(error)
             return@launch
           }
 
         if (mdContent.isEmpty()) {
-          val error = "SKILL.md is empty at $skillMdUrl"
+          val error = "$skillMdUrl 处的 SKILL.md 为空"
           setValidationError(error)
           onValidationError(error)
           return@launch
@@ -321,7 +321,7 @@ constructor(
 
         // 4. If conversion failed, report error.
         if (errors.isNotEmpty()) {
-          val error = "Error parsing SKILL.md from $skillMdUrl: ${errors.joinToString(", ")}"
+          val error = "解析 $skillMdUrl 处的 SKILL.md 出错：${errors.joinToString("，")}"
           setValidationError(error)
           onValidationError(error)
           return@launch
@@ -330,7 +330,7 @@ constructor(
         skillProto?.let { skill ->
           // 5. Check if the name already exists. If so, report error.
           if (_uiState.value.skills.any { curSkill -> curSkill.skill.name == skill.name }) {
-            val error = "A skill with the name '${skill.name}' already exists."
+            val error = "已存在名为“${skill.name}”的技能。"
             setValidationError(error)
             onValidationError(error)
             return@launch
@@ -422,7 +422,7 @@ constructor(
     val directoryUri = _uiState.value.importDirectoryUri
     if (directoryUri == null) {
       setValidating(false)
-      val error = "No directory URI set."
+      val error = "未选择目录 URI。"
       setValidationError(error)
       onValidationError(error)
       return
@@ -439,7 +439,7 @@ constructor(
         val skillMdFile = rootFile?.findFile("SKILL.md")
 
         if (skillMdFile == null || !skillMdFile.exists()) {
-          val error = "SKILL.md not found in the selected directory."
+          val error = "所选目录中未找到 SKILL.md。"
           setValidationError(error)
           onValidationError(error)
           return@launch
@@ -453,7 +453,7 @@ constructor(
             }
           } catch (e: Exception) {
             Log.e(TAG, "Error reading SKILL.md", e)
-            val error = "Failed to read SKILL.md: ${e.message}"
+            val error = "读取 SKILL.md 失败：${e.message}"
             setValidationError(error)
             onValidationError(error)
             return@launch
@@ -463,7 +463,7 @@ constructor(
           convertSkillMdToProto(mdContent, builtIn = false, selected = true)
 
         if (errors.isNotEmpty()) {
-          val error = "Error parsing SKILL.md: ${errors.joinToString(", ")}"
+          val error = "解析 SKILL.md 出错：${errors.joinToString("，")}"
           setValidationError(error)
           onValidationError(error)
           return@launch
@@ -487,7 +487,7 @@ constructor(
           // Check if the skill already exists.
           if (_uiState.value.skills.any { curSkill -> curSkill.skill.name == skillProto.name }) {
             setValidating(false)
-            val error = "A skill with the name '${skillProto.name}' already exists."
+            val error = "已存在名为“${skillProto.name}”的技能。"
             setValidationError(error)
             onValidationError(error)
             return@launch
@@ -496,7 +496,7 @@ constructor(
           val sourceDocumentFile = DocumentFile.fromTreeUri(context, directoryUri)
           if (sourceDocumentFile == null) {
             Log.e(TAG, "Failed to get DocumentFile from URI: $directoryUri")
-            val error = "Failed to access the selected directory."
+            val error = "无法访问所选目录。"
             setValidationError(error)
             onValidationError(error)
             return@launch
@@ -543,7 +543,7 @@ constructor(
         }
           ?: run {
             // Should not happen if errors is empty, but good to handle.
-            val error = "Unknown error during SKILL.md conversion."
+            val error = "转换 SKILL.md 时发生未知错误。"
             setValidationError(error)
             onValidationError(error)
           }
@@ -832,7 +832,7 @@ constructor(
     val errors = mutableListOf<String>()
 
     if (parts.size < 3) {
-      errors.add("Invalid format: Expected at least two '---' sections.")
+      errors.add("格式无效：至少需要两处“---”分隔符。")
       return Pair(null, errors)
     }
 
@@ -871,10 +871,10 @@ constructor(
     }
 
     if (name.isNullOrEmpty()) {
-      errors.add("Missing or empty 'name' in the header.")
+      errors.add("头部缺少“name”字段或为空。")
     }
     if (description.isNullOrEmpty()) {
-      errors.add("Missing or empty 'description' in the header.")
+      errors.add("头部缺少“description”字段或为空。")
     }
 
     // Part 2: Instructions (index 2 onwards)
@@ -922,7 +922,7 @@ constructor(
 
           // Check for name conflict
           if (_uiState.value.skills.any { it.skill.name == name }) {
-            val error = "A skill with the name '${name}' already exists."
+            val error = "已存在名为“${name}”的技能。"
             Log.w(TAG, error)
             onError(error)
             return@launch
@@ -978,7 +978,7 @@ constructor(
           val newSkillMdFile = File(newSkillDestDir, "SKILL.md")
 
           if (existingSkill.builtIn) {
-            onError("Cannot edit built-in skills.")
+            onError("无法编辑内置技能。")
             return@launch
           }
 
@@ -989,7 +989,7 @@ constructor(
 
             // Check for name conflict with the new name
             if (_uiState.value.skills.any { it.skill.name == normalizedNewName }) {
-              val error = "A skill with the name '${normalizedNewName}' already exists."
+              val error = "已存在名为“${normalizedNewName}”的技能。"
               Log.w(TAG, error)
               onError(error)
               return@launch
@@ -1003,7 +1003,7 @@ constructor(
               )
               if (!oldSkillDestDir.renameTo(newSkillDestDir)) {
                 val error =
-                  "Failed to rename skill directory from ${oldSkillDestDir.name} to ${newSkillDestDir.name}."
+                  "重命名技能目录失败：${oldSkillDestDir.name} -> ${newSkillDestDir.name}。"
                 Log.e(TAG, error)
                 onError(error)
                 return@launch
@@ -1049,7 +1049,7 @@ constructor(
         }
       } catch (e: Exception) {
         Log.e(TAG, "Error saving skill edit", e)
-        onError("Failed to save skill: ${e.message}")
+        onError("保存技能失败：${e.message}")
       }
     }
   }

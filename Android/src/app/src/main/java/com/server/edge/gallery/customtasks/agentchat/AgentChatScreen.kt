@@ -428,14 +428,14 @@ fun AgentChatScreen(
               )
               Text(
                 buildAnnotatedString {
-                  append("Use specialized, high-order reasoning by loading different skills or ")
+                  append(stringResource(R.string.agent_skills_intro_prefix))
                   append(
                     buildTrackableUrlAnnotatedString(
                       url = "https://github.com/google-ai-edge/gallery/tree/main/skills",
-                      linkText = "creating\u00A0your\u00A0own",
+                      linkText = stringResource(R.string.agent_skills_intro_link),
                     )
                   )
-                  append(".\n\nTry tapping a sample prompt below to see Agent Skills in action!")
+                  append(stringResource(R.string.agent_skills_intro_suffix))
                 },
                 style =
                   MaterialTheme.typography.headlineSmall.copy(fontSize = 16.sp, lineHeight = 22.sp),
@@ -542,7 +542,7 @@ fun AgentChatScreen(
   if (showAlertForDisabledSkill) {
     AlertDialog(
       onDismissRequest = { showAlertForDisabledSkill = false },
-      title = { Text("The \"$disabledSkillName\" skill is currently disabled") },
+      title = { Text(stringResource(R.string.skill_disabled_title, disabledSkillName)) },
       text = { Text(stringResource(R.string.enable_skill_dialog_content)) },
       confirmButton = {
         Button(onClick = { showAlertForDisabledSkill = false }) {
@@ -564,24 +564,24 @@ private fun updateProgressPanel(viewModel: LlmChatViewModel, model: Model, agent
     lastProgressPanelMessage != null &&
       lastProgressPanelMessage is ChatMessageCollapsableProgressPanel
   ) {
-    if (lastProgressPanelMessage.title.startsWith("Loading")) {
+    if (lastProgressPanelMessage.title.startsWith("正在加载")) {
       agentTools.sendAgentAction(
         SkillProgressAgentAction(
-          label = lastProgressPanelMessage.title.replace("Loading", "Loaded"),
+          label = lastProgressPanelMessage.title.replaceFirst("正在加载", "已加载"),
           inProgress = false,
         )
       )
-    } else if (lastProgressPanelMessage.title.startsWith("Calling")) {
+    } else if (lastProgressPanelMessage.title.startsWith("正在调用")) {
       agentTools.sendAgentAction(
         SkillProgressAgentAction(
-          label = lastProgressPanelMessage.title.replace("Calling", "Called"),
+          label = lastProgressPanelMessage.title.replaceFirst("正在调用", "已调用"),
           inProgress = false,
         )
       )
-    } else if (lastProgressPanelMessage.title.startsWith("Executing")) {
+    } else if (lastProgressPanelMessage.title.startsWith("正在执行")) {
       agentTools.sendAgentAction(
         SkillProgressAgentAction(
-          label = lastProgressPanelMessage.title.replace("Executing", "Executed"),
+          label = lastProgressPanelMessage.title.replaceFirst("正在执行", "已执行"),
           inProgress = false,
         )
       )

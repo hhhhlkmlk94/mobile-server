@@ -68,17 +68,17 @@ class AgentTools() : ToolSet {
       if (skill != null) {
         _actionChannel.send(
           SkillProgressAgentAction(
-            label = "Loading skill \"$skillName\"",
+            label = "正在加载技能「$skillName」",
             inProgress = true,
-            addItemTitle = "Load \"${skill.name}\"",
-            addItemDescription = "Description: ${skill.description}",
+            addItemTitle = "加载技能「${skill.name}」",
+            addItemDescription = "描述：${skill.description}",
             customData = skill,
           )
         )
       } else {
         _actionChannel.send(
           SkillProgressAgentAction(
-            label = "Failed to load skill \"$skillName\"",
+            label = "加载技能「$skillName」失败",
             inProgress = false,
           )
         )
@@ -112,7 +112,7 @@ class AgentTools() : ToolSet {
       if (skill == null) {
         _actionChannel.send(
           SkillProgressAgentAction(
-            label = "Failed to call skill \"$scriptName\"",
+            label = "调用技能「$scriptName」失败",
             inProgress = false,
           )
         )
@@ -132,10 +132,10 @@ class AgentTools() : ToolSet {
         if (savedSecret == null || savedSecret.isEmpty()) {
           val action =
             AskInfoAgentAction(
-              dialogTitle = "Enter secret",
+              dialogTitle = "输入密钥",
               fieldLabel =
                 skill.requireSecretDescription.ifEmpty {
-                  "The JS script needs a secret (API key / token) to proceed:"
+                  "该 JS 脚本需要提供密钥（API Key / Token）才能继续运行："
                 },
             )
           _actionChannel.send(action)
@@ -165,10 +165,10 @@ class AgentTools() : ToolSet {
       // Update progress.
       _actionChannel.send(
         SkillProgressAgentAction(
-          label = "Calling JS script \"${skillName}/${scriptName}\"",
+          label = "正在调用 JS 脚本「${skillName}/${scriptName}」",
           inProgress = true,
-          addItemTitle = "Call JS script: \"${skillName}/${scriptName}\"",
-          addItemDescription = "- URL: ${url.replace(LOCAL_URL_BASE, "")}\n- Data: $data",
+          addItemTitle = "调用 JS 脚本：「${skillName}/${scriptName}」",
+          addItemDescription = "- URL：${url.replace(LOCAL_URL_BASE, "")}\n- 数据：$data",
           customData = skill,
         )
       )
@@ -237,10 +237,10 @@ class AgentTools() : ToolSet {
       Log.d(TAG, "Run intent. Intent: '$intent', parameters: '$parameters'")
       _actionChannel.send(
         SkillProgressAgentAction(
-          label = "Executing intent \"$intent\"",
+          label = "正在执行操作「$intent」",
           inProgress = true,
-          addItemTitle = "Execute intent \"$intent\"",
-          addItemDescription = "Parameters: $parameters",
+          addItemTitle = "执行操作「$intent」",
+          addItemDescription = "参数：$parameters",
         )
       )
       if (IntentHandler.handleAction(context, intent, parameters)) {

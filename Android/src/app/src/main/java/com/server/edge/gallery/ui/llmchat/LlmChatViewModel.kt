@@ -20,6 +20,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.util.Log
 import androidx.lifecycle.viewModelScope
+import com.server.edge.gallery.R
 import com.server.edge.gallery.data.ConfigKeys
 import com.server.edge.gallery.data.Model
 import com.server.edge.gallery.data.Task
@@ -333,7 +334,7 @@ open class LlmChatViewModelBase() : ChatViewModel() {
           // Add a warning message for re-initializing the session.
           addMessage(
             model = model,
-            message = ChatMessageWarning(content = "Session re-initialized"),
+            message = ChatMessageWarning(content = context.getString(R.string.session_reinitialized)),
           )
         },
       )

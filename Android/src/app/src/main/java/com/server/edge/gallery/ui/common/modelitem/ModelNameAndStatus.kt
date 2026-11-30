@@ -180,7 +180,7 @@ fun ModelStatusDetails(
     // Min RAM
     if (model.minDeviceMemoryInGb != null) {
       Text(
-        "    Min ${model.minDeviceMemoryInGb} GB RAM",
+        "    " + stringResource(R.string.min_ram_gb, model.minDeviceMemoryInGb),
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         style = detailStyle,
       )
@@ -192,23 +192,23 @@ fun ModelStatusDetails(
 
     when {
       isFailed -> {
-        statusText = downloadStatus?.errorMessage ?: "Failed"
+        statusText = downloadStatus?.errorMessage ?: stringResource(R.string.status_failed)
         statusColor = MaterialTheme.colorScheme.error
       }
       inProgress || isPartiallyDownloaded -> {
-        statusText = "Downloading"
+        statusText = stringResource(R.string.status_downloading)
         statusColor = MaterialTheme.colorScheme.primary
       }
       downloadStatus?.status == ModelDownloadStatusType.UNZIPPING -> {
-        statusText = "Unzipping..."
+        statusText = stringResource(R.string.status_unzipping)
         statusColor = MaterialTheme.colorScheme.primary
       }
       isDownloaded -> {
-        statusText = "Downloaded"
+        statusText = stringResource(R.string.status_downloaded)
         statusColor = MaterialTheme.colorScheme.secondary
       }
       else -> {
-        statusText = "Not downloaded"
+        statusText = stringResource(R.string.status_not_downloaded)
         statusColor = MaterialTheme.colorScheme.onSurfaceVariant
       }
     }
@@ -227,13 +227,19 @@ fun ModelStatusDetails(
     downloadStatus?.let { ds ->
       var totalSize = ds.totalBytes
       if (totalSize == 0L) totalSize = model.totalBytes
+      val progressBase = stringResource(
+        R.string.download_progress_of,
+        ds.receivedBytes.humanReadableSize(extraDecimalForGbAndAbove = true),
+        totalSize.humanReadableSize(),
+      )
+      val resumingSuffix = stringResource(R.string.download_resuming)
       val progressText = buildString {
-        append("${ds.receivedBytes.humanReadableSize(extraDecimalForGbAndAbove = true)} of ${totalSize.humanReadableSize()}")
+        append(progressBase)
         if (ds.bytesPerSecond > 0) {
           append(" · ${ds.bytesPerSecond.humanReadableSize()} / s")
         }
         if (isPartiallyDownloaded) {
-          append(" (resuming...)")
+          append(" $resumingSuffix")
         }
       }
       Text(
