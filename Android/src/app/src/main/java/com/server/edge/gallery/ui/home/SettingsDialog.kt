@@ -497,6 +497,7 @@ fun SettingsDialog(
               }
             }
 
+            val tunnelConfigSavedText = stringResource(R.string.tunnel_config_saved)
             OutlinedButton(
               onClick = {
                 com.server.edge.gallery.openai.OpenAiServerState.persistCloudflareTunnelConfig(
@@ -505,7 +506,7 @@ fun SettingsDialog(
                 com.server.edge.gallery.openai.OpenAiServerState.persistNgrokConfig(
                   context, ngrokToken, ngrokDomain
                 )
-                android.widget.Toast.makeText(context, context.getString(R.string.tunnel_config_saved), android.widget.Toast.LENGTH_SHORT).show()
+                android.widget.Toast.makeText(context, tunnelConfigSavedText, android.widget.Toast.LENGTH_SHORT).show()
               }
             ) {
               Text(stringResource(R.string.save_tunnel_config))

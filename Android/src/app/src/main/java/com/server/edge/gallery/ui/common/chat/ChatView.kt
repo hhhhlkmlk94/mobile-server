@@ -59,6 +59,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.server.edge.gallery.R
@@ -131,6 +132,7 @@ fun ChatView(
   var showImageViewer by remember { mutableStateOf(false) }
 
   val context = LocalContext.current
+  val resources = LocalResources.current
   val scope = rememberCoroutineScope()
   var navigatingUp by remember { mutableStateOf(false) }
 
@@ -251,7 +253,7 @@ fun ChatView(
                     model = chatModel,
                     message =
                       ChatMessageInfo(
-                        content = context.getString(R.string.live_camera_ended, averageFps.toString())
+                        content = resources.getString(R.string.live_camera_ended, averageFps.toString())
                       ),
                   )
                 },

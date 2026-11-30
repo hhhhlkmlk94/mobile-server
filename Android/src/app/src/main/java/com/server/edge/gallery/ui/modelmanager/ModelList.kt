@@ -21,7 +21,7 @@ package com.server.edge.gallery.ui.modelmanager
 // import com.server.edge.gallery.ui.preview.TASK_TEST1
 // import com.server.edge.gallery.ui.theme.GalleryTheme
 
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -338,12 +338,12 @@ fun ModelList(
           }
 
           // Models available.
-          val resources = LocalContext.current.resources
+          val availableCount = models.size + importedModels.size
           Text(
-            resources.getQuantityString(
+            pluralStringResource(
               R.plurals.model_list_number_of_models_available,
-              models.size + importedModels.size,
-              models.size + importedModels.size,
+              availableCount,
+              availableCount,
             ),
             color = MaterialTheme.colorScheme.onSurface,
             style = MaterialTheme.typography.bodyMedium,

@@ -56,6 +56,7 @@ fun ChatHomeScreen(
   viewModel: LlmChatViewModel = hiltViewModel(),
 ) {
   val context = LocalContext.current
+  val defaultNewChatTitle = stringResource(R.string.new_chat_default_title)
   val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
   val scope = rememberCoroutineScope()
   val repository = remember { ChatSessionRepository(context) }
@@ -178,7 +179,7 @@ fun ChatHomeScreen(
       val session =
         ChatSession(
           id = sessionId,
-          title = generateChatTitle(dataMessages, context.getString(R.string.new_chat_default_title)),
+          title = generateChatTitle(dataMessages, defaultNewChatTitle),
           updatedAt = java.time.Instant.now().toString(),
           messages = dataMessages,
           modelName = model.name,

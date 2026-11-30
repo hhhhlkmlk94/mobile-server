@@ -116,6 +116,7 @@ fun SettingsScreen(
 
     var showTos by remember { mutableStateOf(false) }
 
+    val hfTokenSavedToastText = stringResource(R.string.hf_token_saved_toast)
     val handleSaveToken = {
         modelManagerViewModel.saveAccessToken(
             accessToken = customHfToken,
@@ -126,7 +127,7 @@ fun SettingsScreen(
         customHfToken = ""
         tokenSaved = true
         focusManager.clearFocus()
-        Toast.makeText(context, context.getString(R.string.hf_token_saved_toast), Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, hfTokenSavedToastText, Toast.LENGTH_SHORT).show()
     }
 
     Column(

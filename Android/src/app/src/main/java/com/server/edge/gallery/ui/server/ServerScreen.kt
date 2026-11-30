@@ -334,10 +334,11 @@ fun ServerScreen(modifier: Modifier = Modifier) {
                                             isFocused = focusedField == "cfUrl",
                                             onFocusChanged = { if (it) focusedField = "cfUrl" else if (focusedField == "cfUrl") focusedField = null }
                                         )
+                                        val cfConfigSavedText = stringResource(R.string.cf_config_saved)
                                         Button(
                                             onClick = {
                                                 OpenAiServerState.persistCloudflareTunnelConfig(context, cfToken, cfUrl)
-                                                Toast.makeText(context, context.getString(R.string.cf_config_saved), Toast.LENGTH_SHORT).show()
+                                                Toast.makeText(context, cfConfigSavedText, Toast.LENGTH_SHORT).show()
                                             },
                                             modifier = Modifier.align(Alignment.End)
                                         ) {
@@ -360,10 +361,11 @@ fun ServerScreen(modifier: Modifier = Modifier) {
                                             isFocused = focusedField == "ngrokDomain",
                                             onFocusChanged = { if (it) focusedField = "ngrokDomain" else if (focusedField == "ngrokDomain") focusedField = null }
                                         )
+                                        val ngrokConfigSavedText = stringResource(R.string.ngrok_config_saved)
                                         Button(
                                             onClick = {
                                                 OpenAiServerState.persistNgrokConfig(context, ngrokToken, ngrokDomain)
-                                                Toast.makeText(context, context.getString(R.string.ngrok_config_saved), Toast.LENGTH_SHORT).show()
+                                                Toast.makeText(context, ngrokConfigSavedText, Toast.LENGTH_SHORT).show()
                                             },
                                             modifier = Modifier.align(Alignment.End)
                                         ) {
